@@ -1,22 +1,44 @@
 Source: fakeroot
 Section: utils
 Priority: optional
-Build-Depends: sharutils, gcc-multilib [amd64 i386 kfreebsd-amd64 powerpc s390 sparc], lib64c-dev [i386 powerpc s390 sparc], lib32c-dev [amd64 kfreebsd-amd64 ppc64], libacl1-dev
-Maintainer: Clint Adams <schizo@debian.org>
-Standards-Version: 3.8.3
-Vcs-Git: git://git.debian.org/git/private/schizo/fakeroot.git
-Vcs-Browser: http://git.debian.org/?p=private/schizo/fakeroot.git;a=summary
+Build-Depends: debhelper (>= 9),
+               dh-autoreconf,
+               libacl1-dev,
+               libcap-dev [linux-any],
+               libcap2-bin [linux-any],
+               po4a,
+               sharutils
+Maintainer: Clint Adams <clint@debian.org>
+Standards-Version: 3.9.8
+Vcs-Git: git://git.debian.org/git/users/clint/fakeroot.git
+Vcs-Browser: https://anonscm.debian.org/cgit/users/clint/fakeroot.git/
 
 Package: fakeroot
 Architecture: any
-Depends: ${shlibs:Depends}
-Conflicts: libc6-dev-i386 (<= 2.9-13)
-Description: Gives a fake root environment
- This package is intended to enable something like:
-   dpkg-buildpackage -rfakeroot
- i.e. to remove the need to become root for a package build.
- This is done by setting LD_PRELOAD to libfakeroot.so,
- which provides wrappers around getuid, chown, chmod, mknod, 
- stat, and so on, thereby creating a fake root environment.
+Multi-Arch: foreign
+Depends: libfakeroot (>= ${binary:Version}), ${misc:Depends}, ${shlibs:Depends}
+Description: tool for simulating superuser privileges
+ fakeroot provides a fake "root environment" by means of LD_PRELOAD and
+ SysV IPC (or TCP) trickery. It puts wrappers around getuid(), chown(),
+ stat(), and other file-manipulation functions, so that unprivileged
+ users can (for instance) populate .deb archives with root-owned files;
+ various build tools use fakeroot for this by default.
  .
- fakeroot requires SYSV IPC or TCP to operate.
+ This package contains fakeroot command and the daemon that remembers
+ fake ownership/permissions of files manipulated by fakeroot
+ processes.
+
+Package: libfakeroot
+Architecture: any
+Multi-Arch: same
+Replaces: fakeroot (<< 1.20-2~)
+Breaks: fakeroot (<< 1.20-2~)
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: tool for simulating superuser privileges - shared libraries
+ fakeroot provides a fake "root environment" by means of LD_PRELOAD and
+ SysV IPC (or TCP) trickery. It puts wrappers around getuid(), chown(),
+ stat(), and other file-manipulation functions, so that unprivileged
+ users can (for instance) populate .deb archives with root-owned files;
+ various build tools use fakeroot for this by default.
+ .
+ This package contains the LD_PRELOAD libraries.

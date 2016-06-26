@@ -1,5 +1,5 @@
 AUTOMAKE_OPTIONS=foreign
-SUBDIRS = es fr sv nl
+SUBDIRS = de es fr nl pt sv
 
 man_MANS = faked.1 fakeroot.1
 

@@ -29,6 +29,8 @@
 #include "config.h"
 #include "communicate.h"
 
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= MAC_OS_X_VERSION_10_5
+
 #ifdef STUPID_ALPHA_HACK
 #define SEND_STAT(a,b,c) send_stat(a,b,c)
 #define SEND_STAT64(a,b,c) send_stat64(a,b,c)
@@ -64,6 +66,7 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <errno.h>
+#include <spawn.h>
 #ifdef HAVE_SYS_ACL_H
 #include <sys/acl.h>
 #endif /* HAVE_SYS_ACL_H */
@@ -73,11 +76,15 @@
 
 #include "patchattr.h"
 #include "wrapped.h"
+#include "wraptmpf.h"
+#include "wrapdef.h"
 
 extern int fakeroot_disabled;
 
 #ifdef LCHOWN_SUPPORT
-int lchown(const char *path, uid_t owner, gid_t group){
+extern int dont_try_chown() __attribute__((visibility("hidden")));
+
+int lchown$UNIX2003(const char *path, uid_t owner, gid_t group){
   INT_STRUCT_STAT st;
   int r=0;
 
@@ -103,7 +110,7 @@ int lchown(const char *path, uid_t owner, gid_t group){
 }
 #endif
 
-int chmod(const char *path, mode_t mode){
+int chmod$UNIX2003(const char *path, mode_t mode){
   INT_STRUCT_STAT st;
   int r;
 
@@ -142,7 +149,7 @@ int chmod(const char *path, mode_t mode){
   return r;
 }
 
-int fchmod(int fd, mode_t mode){
+int fchmod$UNIX2003(int fd, mode_t mode){
   int r;
   INT_STRUCT_STAT st;
 
@@ -175,7 +182,9 @@ int fchmod(int fd, mode_t mode){
   return r;
 }
 
-int setreuid(SETREUID_ARG ruid, SETREUID_ARG euid){
+extern int set_faked_reuid(uid_t ruid, uid_t euid) __attribute__((visibility("hidden")));
+
+int setreuid$UNIX2003(SETREUID_ARG ruid, SETREUID_ARG euid){
 #ifdef LIBFAKEROOT_DEBUGGING
   if (fakeroot_debug) {
     fprintf(stderr, "setreuid$UNIX2003\n");
@@ -186,7 +195,9 @@ int setreuid(SETREUID_ARG ruid, SETREUID_ARG euid){
   return set_faked_reuid(ruid, euid);
 }
 
-int setregid(SETREGID_ARG rgid, SETREGID_ARG egid){
+extern int set_faked_regid(gid_t rgid, gid_t egid) __attribute__((visibility("hidden")));
+
+int setregid$UNIX2003(SETREGID_ARG rgid, SETREGID_ARG egid){
 #ifdef LIBFAKEROOT_DEBUGGING
   if (fakeroot_debug) {
     fprintf(stderr, "setregid$UNIX2003\n");
@@ -198,7 +209,7 @@ int setregid(SETREGID_ARG rgid, SETREGID_ARG egid){
 }
 
 int
-getattrlist(const char *path, void *attrList, void *attrBuf,
+getattrlist$UNIX2003(const char *path, void *attrList, void *attrBuf,
             size_t attrBufSize, unsigned long options)
 {
   int r;
@@ -214,15 +225,16 @@ getattrlist(const char *path, void *attrList, void *attrBuf,
     return r;
   }
   if (options & FSOPT_NOFOLLOW) {
-    r=lstat(path, &st);
+    r=WRAP_LSTAT(path, &st);
   } else {
-    r=stat(path, &st);
+    r=WRAP_STAT(path, &st);
   }
   if (r) {
     return r;
   }
-  patchattr(attrList, attrBuf, st.st_uid, st.st_gid);
+  patchattr(attrList, attrBuf, st.st_uid, st.st_gid, st.st_mode);
 
   return 0;
 }
+#endif /* MAC_OS_X_VERSION_MIN_REQUIRED >= MAC_OS_X_VERSION_10_5 */
 #endif /* if defined __APPLE__ && !defined __LP64__ */

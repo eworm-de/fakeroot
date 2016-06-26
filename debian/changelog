@@ -1,3 +1,187 @@
+fakeroot (1.21-1) unstable; urgency=medium
+
+  * New upstream version.
+    - Portuguese man page translation update from Américo Monteiro.
+      closes: #764535.
+    - Patch to increase MAX_IPC_BUFFER_SIZE (to cope with evmctl sign
+      failure) from Marc Kleine-Budde.  closes: #801977.
+  * Build-depend on dh-autoreconf and po4a.
+
+ -- Clint Adams <clint@debian.org>  Sun, 26 Jun 2016 23:31:45 +0200
+
+fakeroot (1.20.2-2) unstable; urgency=medium
+
+  [ Andreas Beckmann ]
+  * Switch to dh.  closes: #826318.
+
+  [ Clint Adams ]
+  * This should make the build reproducible.  closes: #795861.
+
+ -- Clint Adams <clint@debian.org>  Sat, 04 Jun 2016 18:00:48 -0700
+
+fakeroot (1.20.2-1) unstable; urgency=medium
+
+  * New upstream version.
+    - More accurate location of DSOs in fakeroot(1).  closes: #763732.
+    - Portuguese translation from Américo Monteiro.  closes: #757788.
+
+ -- Clint Adams <clint@debian.org>  Sun, 05 Oct 2014 11:09:57 -0400
+
+fakeroot (1.20.1-1.1) unstable; urgency=medium
+
+  * Non-maintainer upload with maintainer permission.
+  * Add patch glibc-xattr-types to fix the type of xattr functions. closes:
+    #758406.
+
+ -- Aurelien Jarno <aurel32@debian.org>  Mon, 18 Aug 2014 14:58:00 +0200
+
+fakeroot (1.20.1-1) unstable; urgency=medium
+
+  * Drop the patch hard-coding the path to setcap since we now
+    skip the t.xattr test when the getcap command can't be found.
+    closes: #737573.
+
+ -- Clint Adams <clint@debian.org>  Sat, 12 Jul 2014 14:35:51 -0400
+
+fakeroot (1.20-3) unstable; urgency=low
+
+  * Fix Replaces/Breaks headers on libfakeroot.  closes: #730792.
+  * Drop biarch build-deps.
+
+ -- Clint Adams <clint@debian.org>  Fri, 29 Nov 2013 11:33:55 -0500
+
+fakeroot (1.20-2) unstable; urgency=low
+
+  * Patch from Hilko Bengen to hardcode path to setcap
+    in the test suite.  closes: #708959.
+  * Patches from Hilko Bengen and Piotr Roszatycki for
+    multiarch support.  closes: #636192.
+
+ -- Clint Adams <clint@debian.org>  Thu, 28 Nov 2013 14:01:01 -0500
+
+fakeroot (1.20-1) unstable; urgency=low
+
+  * Patch from Andrew Shadura to fix fts_statp-related segfault.
+    closes: #722596.
+  * Use colon as a delimiter for preload libs. closes: #697430.
+  * Patch from Steve Langasek to add support for wrapping
+    setpriority(). closes: #693580.
+
+ -- Clint Adams <clint@debian.org>  Fri, 20 Sep 2013 09:55:31 -0400
+
+fakeroot (1.19-2) unstable; urgency=low
+
+  * Patch from Colin Watson to use appropriate strip command
+    when cross-building.  closes: #693975.
+
+ -- Clint Adams <clint@debian.org>  Thu, 16 May 2013 21:10:46 -0400
+
+fakeroot (1.19-1) unstable; urgency=low
+
+  * New upstream version.
+  * Bump to Standards-Version 3.9.4.
+  * Patch from David Bartley to wrap acl_get_fd and acl_get_file.
+    closes: #521178.
+  * Build-depend on libcap-dev and libcap2-bin on Linux.
+
+ -- Clint Adams <clint@debian.org>  Thu, 16 May 2013 20:19:55 -0400
+
+fakeroot (1.18.4-2) unstable; urgency=low
+
+  * Disable stat64 for FTS functions in a Debian-local patch,
+    since FTS is always built without LFS in eglibc. Fixes
+    pax on hurd-i386 (at least).  closes: #676428.
+
+ -- Thorsten Glaser <tg@mirbsd.de>  Wed, 06 Jun 2012 20:33:31 +0000
+
+fakeroot (1.18.4-1) unstable; urgency=low
+
+  * More MacOS X patches from Kyle J. McKay.
+
+ -- Clint Adams <clint@debian.org>  Sat, 02 Jun 2012 14:27:39 -0400
+
+fakeroot (1.18.3-1) unstable; urgency=low
+
+  * Disable SYSV tests on the Hurd.  closes: #651103.
+  * Bump to Standards-Version 3.9.3.
+  * Solaris patches from Mikhail Gusarov.  closes: #668277.
+
+ -- Clint Adams <clint@debian.org>  Sat, 21 Apr 2012 22:24:23 -0400
+
+fakeroot (1.18.2-1) unstable; urgency=low
+
+  * German translation from Chris Leick.  closes: #646405.
+  * Initial multiarch support from Yann Dirson.  closes: #636192.
+  * Improved build robustness from Yann Dirson.  closes: #641503.
+  * Improved fakeroot-tcp robustness from Thomas Schwinge.  closes: #641200.
+  * Add build-arch and build-indep targets.
+
+ -- Clint Adams <clint@debian.org>  Wed, 30 Nov 2011 22:37:00 -0500
+
+fakeroot (1.18.1-1) unstable; urgency=low
+
+  * Patch from Petr Salinger to fix tar test on GNU/kFreeBSD.
+    closes: #643872.
+
+ -- Clint Adams <clint@debian.org>  Sat, 01 Oct 2011 12:40:52 -0400
+
+fakeroot (1.18-1) unstable; urgency=low
+
+  * Improved MacOS X support from Kyle J. McKay.
+
+ -- Clint Adams <clint@debian.org>  Mon, 29 Aug 2011 17:25:49 -0400
+
+fakeroot (1.17-1) unstable; urgency=low
+
+  * Revert access() support patch.  closes: #630129.
+
+ -- Clint Adams <clint@debian.org>  Thu, 18 Aug 2011 06:58:51 -0400
+
+fakeroot (1.16-1) unstable; urgency=low
+
+  * Patch from Jonathan Nieder to add access() support.
+    closes: #629956.
+  * Bump to Standards-Version 3.9.2.
+
+ -- Clint Adams <clint@debian.org>  Thu, 09 Jun 2011 20:44:28 -0400
+
+fakeroot (1.15.1-1) unstable; urgency=low
+
+  * Patch from Aurelien Jarno to fix lchown support.
+    closes: #620245.
+
+ -- Clint Adams <clint@debian.org>  Thu, 31 Mar 2011 10:32:41 -0400
+
+fakeroot (1.15-1) unstable; urgency=low
+
+  * Patch from Aurelien Jarno to add lchmod() support (for GNU/kFreeBSD).
+    closes: #618782.
+  * Patch from Justin B. Rye to improve short and long package descriptions.
+    closes: #615852.
+
+ -- Clint Adams <clint@debian.org>  Mon, 28 Mar 2011 11:10:45 -0400
+
+fakeroot (1.14.5-2) unstable; urgency=low
+
+  * Drop ancient Conflicts.
+
+ -- Clint Adams <clint@debian.org>  Fri, 11 Feb 2011 23:51:49 -0500
+
+fakeroot (1.14.5-1) unstable; urgency=low
+
+  * Clear dlerror() just in case dlsym() legitimately returns
+    NULL, to prevent misleading errors on Nexenta.  Thanks to
+    Pavel Strashkin.
+
+ -- Clint Adams <clint@gnu.org>  Sun, 05 Dec 2010 14:04:18 -0500
+
+fakeroot (1.14.4-2) unstable; urgency=low
+
+  * Patch from Michael Gilbert to re-enable biarch on amd64 and
+    conflict with libc6-i386 (<= 2.9-13).  closes: #605077.
+
+ -- Clint Adams <clint@gnu.org>  Mon, 29 Nov 2010 19:57:45 -0500
+
 fakeroot (1.14.4-1) unstable; urgency=low
 
   * Switch to 3.0 (quilt) source format.
