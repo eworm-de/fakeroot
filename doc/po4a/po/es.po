@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2020-09-22 16:23-0400\n"
+"POT-Creation-Date: 2024-12-19 19:19-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,9 +22,9 @@ msgid "fakeroot"
 msgstr "fakeroot"
 
 #. type: TH
-#: ../doc/fakeroot.1:16
+#: ../doc/fakeroot.1:16 ../doc/faked.1:16
 #, no-wrap
-msgid "5 October 2014"
+msgid "2024-12-19"
 msgstr ""
 
 # type: TH
@@ -36,7 +36,7 @@ msgstr "Proyecto Debian"
 
 # type: TH
 #. type: TH
-#: ../doc/fakeroot.1:16
+#: ../doc/fakeroot.1:16 ../doc/faked.1:16
 #, no-wrap
 msgid "Debian manual"
 msgstr "Manual de Debian"
@@ -70,9 +70,14 @@ msgstr "SINOPSIS"
 # type: Plain text
 #. type: Plain text
 #: ../doc/fakeroot.1:38
+#, fuzzy
+#| msgid ""
+#| "B<fakeroot> B<[-l|--lib> I<library]> B<[--faked> I<faked-binary>B<]> B<[-"
+#| "i> I<load-file>B<]> B<[-s> I<save-file>B<]> B<[-u|--unknown-is-real ]> "
+#| "B<[-b|--fd-base ]> B<[-h|--help ]> B<[-v|--version ]> B<[--]> B<[command]>"
 msgid ""
 "B<fakeroot> B<[-l|--lib> I<library]> B<[--faked> I<faked-binary>B<]> B<[-i> "
-"I<load-file>B<]> B<[-s> I<save-file>B<]> B<[-u|--unknown-is-real ]> B<[-b|--"
+"I<load-file>B<]> B<[-s> I<save-file>B<]> B<[-u|--unknown-is-real]> B<[-b|--"
 "fd-base ]> B<[-h|--help ]> B<[-v|--version ]> B<[--]> B<[command]>"
 msgstr ""
 "B<fakeroot> B<[-l|--lib> I<biblioteca]> B<[--faked> I<binario-faked>B<]> B<[-"
@@ -154,11 +159,18 @@ msgstr ""
 # type: Plain text
 #. type: Plain text
 #: ../doc/fakeroot.1:77
+#, fuzzy
+#| msgid ""
+#| "Also, note that it's best not to do the building of the binaries "
+#| "themselves under fakeroot. Especially configure and friends don't like it "
+#| "when the system suddenly behaves differently from what they expect. (or, "
+#| "they randomly unset some environment variables, some of which fakeroot "
+#| "needs)."
 msgid ""
 "Also, note that it's best not to do the building of the binaries themselves "
 "under fakeroot. Especially configure and friends don't like it when the "
-"system suddenly behaves differently from what they expect. (or, they "
-"randomly unset some environment variables, some of which fakeroot needs)."
+"system suddenly behaves differently from what they expect (or, they randomly "
+"unset some environment variables, some of which fakeroot needs)."
 msgstr ""
 "Además, dese cuenta que es mejor no realizar la compilación de los binarios "
 "bajo fakeroot. Especialmente configure y demás programas del estilo no se "
@@ -168,7 +180,7 @@ msgstr ""
 
 # type: SH
 #. type: SH
-#: ../doc/fakeroot.1:78 ../doc/faked.1:38
+#: ../doc/fakeroot.1:78 ../doc/faked.1:39
 #, no-wrap
 msgid "OPTIONS"
 msgstr "OPCIONES"
@@ -209,8 +221,12 @@ msgstr "B<[--]>I<\\ orden>"
 # type: Plain text
 #. type: Plain text
 #: ../doc/fakeroot.1:89
+#, fuzzy
+#| msgid ""
+#| "Any command you want to be ran as fakeroot. Use \\(oq--\\(cq if in the "
+#| "command you have other options that may confuse fakeroot's option parsing."
 msgid ""
-"Any command you want to be ran as fakeroot. Use \\(oq--\\(cq if in the "
+"Any command you want to be run as fakeroot. Use \\(oq--\\(cq if in the "
 "command you have other options that may confuse fakeroot's option parsing."
 msgstr ""
 "Cualquier orden que quieras ejecutar bajo fakeroot. Use \\(oq--\\(cq si en "
@@ -265,8 +281,8 @@ msgid ""
 "behaviour. Using the same file for both -i and -s in a single B<fakeroot> "
 "invocation is safe."
 msgstr ""
-"Carga un entorno fakeroot de fichero-a-cargar previamente salvado usando -"
-"s.  Note que esto no salva implícitamente el fichero, use también -s para "
+"Carga un entorno fakeroot de fichero-a-cargar previamente salvado usando "
+"-s.  Note que esto no salva implícitamente el fichero, use también -s para "
 "conseguir esto. Es seguro usar el mismo fichero para -i y -s en una misma "
 "invocación de B<fakeroot.>"
 
@@ -417,14 +433,14 @@ msgstr ""
 msgid ""
 "B<fakeroot> was specifically written to enable users to create Debian GNU/"
 "Linux packages (in the B<deb(5)> format) without giving them root "
-"privileges.  This can be done by commands like B<dpkg-buildpackage -"
-"rfakeroot> or B<debuild -rfakeroot> (actually, -rfakeroot is default in "
+"privileges.  This can be done by commands like B<dpkg-buildpackage "
+"-rfakeroot> or B<debuild -rfakeroot> (actually, -rfakeroot is default in "
 "debuild nowadays, so you don't need that argument)."
 msgstr ""
 "B<fakeroot> se escribió específicamente para permitir que los usuario "
 "pudiesen crear paquetes (en el formato B<deb(5)> ) sin tener privilegios de "
-"superusuario.  Esto puede hacerse con órdenes como B<dpkg-buildpackage -"
-"rfakeroot> o B<debuild -rfakeroot> (realmente, -rfakeroot es predeterminado "
+"superusuario.  Esto puede hacerse con órdenes como B<dpkg-buildpackage "
+"-rfakeroot> o B<debuild -rfakeroot> (realmente, -rfakeroot es predeterminado "
 "en debuild en estos momentos, así que no necesita el argumento)."
 
 # type: SH
@@ -482,11 +498,18 @@ msgstr "B<FAKEROOTKEY>"
 # type: Plain text
 #. type: Plain text
 #: ../doc/fakeroot.1:188
+#, fuzzy
+#| msgid ""
+#| "The key used to communicate with the fakeroot daemon. Any program started "
+#| "with the right B<LD_PRELOAD> and a B<FAKEROOTKEY> of a running daemon "
+#| "will automatically connect to that daemon, and have the same \"fake\" "
+#| "view of the file system's permissions/ownerships.  (assuming the daemon "
+#| "and connecting program were started by the same user)."
 msgid ""
 "The key used to communicate with the fakeroot daemon. Any program started "
 "with the right B<LD_PRELOAD> and a B<FAKEROOTKEY> of a running daemon will "
 "automatically connect to that daemon, and have the same \"fake\" view of the "
-"file system's permissions/ownerships.  (assuming the daemon and connecting "
+"file system's permissions/ownerships (assuming the daemon and connecting "
 "program were started by the same user)."
 msgstr ""
 "La llave usada para comunicarse con el demonio fakeroot. Cualquier programa "
@@ -513,14 +536,23 @@ msgstr "B<LD_PRELOAD>"
 # type: Plain text
 #. type: Plain text
 #: ../doc/fakeroot.1:203
+#, fuzzy
+#| msgid ""
+#| "Fakeroot is implemented by wrapping system calls.  This is accomplished "
+#| "by setting LD_LIBRARY_PATH=/usr/lib/fakeroot and "
+#| "LD_PRELOAD=libfakeroot.so.0.  That library is loaded before the system's "
+#| "C library, and so most of the library functions are intercepted by it.  "
+#| "If you need to set either B<LD_LIBRARY_PATH> or B<LD_PRELOAD> from within "
+#| "a fakeroot environment, it should be set relative to the given paths, as "
+#| "in B<LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/foo/bar/>"
 msgid ""
-"Fakeroot is implemented by wrapping system calls.  This is accomplished by "
+"fakeroot is implemented by wrapping system calls.  This is accomplished by "
 "setting LD_LIBRARY_PATH=/usr/lib/fakeroot and LD_PRELOAD=libfakeroot.so.0.  "
 "That library is loaded before the system's C library, and so most of the "
 "library functions are intercepted by it.  If you need to set either "
 "B<LD_LIBRARY_PATH> or B<LD_PRELOAD> from within a fakeroot environment, it "
-"should be set relative to the given paths, as in B<LD_LIBRARY_PATH="
-"$LD_LIBRARY_PATH:/foo/bar/>"
+"should be set relative to the given paths, as in "
+"B<LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/foo/bar/>"
 msgstr ""
 "Fakeroot está implementado envolviendo las llamadas al sistema. Esto se "
 "realiza modificando las variables de entorno de forma que queden como "
@@ -528,8 +560,8 @@ msgstr ""
 "biblioteca se carga antes que la biblioteca de C del sistema, y de esa forma "
 "se interceptan gran parte de las llamadas al sistema. Si necesita modificar "
 "B<LD_LIBRARY_PATH> o B<LD_PRELOAD> dentro de un entorno fakeroot, deberán "
-"quedar establecidos de forma relativa, como en B<LD_LIBRARY_PATH="
-"$LD_LIBRARY_PATH:/foo/bar/>"
+"quedar establecidos de forma relativa, como en "
+"B<LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/foo/bar/>"
 
 # type: SH
 #. type: SH
@@ -574,10 +606,14 @@ msgstr ""
 # type: Plain text
 #. type: Plain text
 #: ../doc/fakeroot.1:221
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "touch foo\n"
+#| "fakeroot \n"
+#| "ls -al foo\n"
 msgid ""
 "touch foo\n"
-"fakeroot \n"
+"fakeroot\n"
 "ls -al foo\n"
 msgstr ""
 "touch tal\n"
@@ -621,8 +657,8 @@ msgid ""
 "wasn't all that easy, but once fixed, it was just a matter of time before "
 "another function started to use open(), never mind trying to port it to a "
 "different operating system. Thus I decided to keep the number of functions "
-"wrapped by fakeroot as small as possible, to limit the likelihood of "
-"\\(oqcollisions\\(cq."
+"wrapped by fakeroot as small as possible, to limit the likelihood of \\"
+"(oqcollisions\\(cq."
 msgstr ""
 "fakeroot no puede saber en el primer caso que, el propietario de tal "
 "realmente debe ser B<joost> mientras que en el segundo debe ser B<root>.  "
@@ -638,8 +674,8 @@ msgstr ""
 "etc). Arreglarlo no fue tan difícil, pero una vez arreglado, es cuestión de "
 "tiempo antes de que otra función empiece a usar open(), ni hablar de "
 "portarlo a otro sistema operativo. Así que decidí reducir al máximo el "
-"número de funciones envuelta por fakeroot, para limitar la probabilidad de "
-"\\(oqcolisiones\\(cq."
+"número de funciones envuelta por fakeroot, para limitar la probabilidad de \\"
+"(oqcolisiones\\(cq."
 
 # type: IP
 #. type: IP
@@ -663,13 +699,13 @@ msgstr ""
 "prueban el sistema, como GNU configure, pueden verse confundidos por esto (o "
 "si no lo hacen, llevarán a fakeroot tan al límite que será este el que se "
 "confunda). Así que es aconsejable no ejecutar el objetivo \"configure\" en "
-"un entorno fakeroot. Como configure debe ejecutarse en \"debian/rules build"
-"\", \"dpkg-buildpackage -rfakeroot\" tiene cuidado de esto, haciéndolo "
+"un entorno fakeroot. Como configure debe ejecutarse en \"debian/rules "
+"build\", \"dpkg-buildpackage -rfakeroot\" tiene cuidado de esto, haciéndolo "
 "correctamente."
 
 # type: SH
 #. type: SH
-#: ../doc/fakeroot.1:272 ../doc/faked.1:66
+#: ../doc/fakeroot.1:272 ../doc/faked.1:68
 #, no-wrap
 msgid "BUGS"
 msgstr "FALLOS"
@@ -699,14 +735,14 @@ msgstr ""
 
 # type: SH
 #. type: SH
-#: ../doc/fakeroot.1:282 ../doc/faked.1:76
+#: ../doc/fakeroot.1:282 ../doc/faked.1:82
 #, no-wrap
 msgid "COPYING"
 msgstr "COPIA"
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/fakeroot.1:286 ../doc/faked.1:80
+#: ../doc/fakeroot.1:286 ../doc/faked.1:86
 msgid ""
 "B<fakeroot> is distributed under the GNU General Public License.  (GPL 2.0 "
 "or greater)."
@@ -716,47 +752,47 @@ msgstr ""
 
 # type: SH
 #. type: SH
-#: ../doc/fakeroot.1:286 ../doc/faked.1:80
+#: ../doc/fakeroot.1:286 ../doc/faked.1:86
 #, no-wrap
 msgid "AUTHORS"
 msgstr "AUTORES"
 
 # type: TP
 #. type: TP
-#: ../doc/fakeroot.1:287 ../doc/faked.1:81
+#: ../doc/fakeroot.1:287 ../doc/faked.1:87
 #, no-wrap
 msgid "joost witteveen"
 msgstr "joost witteveen"
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/fakeroot.1:290 ../doc/faked.1:84
+#: ../doc/fakeroot.1:290 ../doc/faked.1:90
 msgid "E<lt>I<joostje@debian.org>E<gt>"
 msgstr "E<lt>I<joostje@debian.org>E<gt>"
 
 # type: TP
 #. type: TP
-#: ../doc/fakeroot.1:290 ../doc/faked.1:84
+#: ../doc/fakeroot.1:290 ../doc/faked.1:90
 #, no-wrap
 msgid "Clint Adams"
 msgstr "Clint Adams"
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/fakeroot.1:293 ../doc/faked.1:87
+#: ../doc/fakeroot.1:293 ../doc/faked.1:93
 msgid "E<lt>I<clint@debian.org>E<gt>"
 msgstr "E<lt>I<clint@debian.org>E<gt>"
 
 # type: TP
 #. type: TP
-#: ../doc/fakeroot.1:293 ../doc/faked.1:87
+#: ../doc/fakeroot.1:293 ../doc/faked.1:93
 #, no-wrap
 msgid "Timo Savola"
 msgstr "Timo Savola"
 
 # type: SH
 #. type: SH
-#: ../doc/fakeroot.1:295 ../doc/faked.1:89
+#: ../doc/fakeroot.1:295 ../doc/faked.1:95
 #, no-wrap
 msgid "MANUAL PAGE"
 msgstr "PÁGINA DEL MANUAL"
@@ -764,16 +800,20 @@ msgstr "PÁGINA DEL MANUAL"
 # type: Plain text
 #. type: Plain text
 #: ../doc/fakeroot.1:299
+#, fuzzy
+#| msgid ""
+#| "mostly by J.H.M. Dassen E<lt>jdassen@debian.orgE<gt> Rather a lot mods/"
+#| "additions by joost and Clint."
 msgid ""
-"mostly by J.H.M. Dassen E<lt>jdassen@debian.orgE<gt> Rather a lot mods/"
-"additions by joost and Clint."
+"mostly by J.H.M.\\& Dassen E<lt>jdassen@debian.orgE<gt>, with rather a lot "
+"of modifications and additions by joost and Clint."
 msgstr ""
 "la mayor parte de J.H.M. Dassen E<lt>jdassen@debian.orgE<gt> con muchas "
 "modificaciones y añadiduras de joost y Clint."
 
 # type: SH
 #. type: SH
-#: ../doc/fakeroot.1:299 ../doc/faked.1:93
+#: ../doc/fakeroot.1:299 ../doc/faked.1:99
 #, no-wrap
 msgid "SEE ALSO"
 msgstr "VÉASE ADEMÁS"
@@ -781,8 +821,12 @@ msgstr "VÉASE ADEMÁS"
 # type: Plain text
 #. type: Plain text
 #: ../doc/fakeroot.1:304
+#, fuzzy
+#| msgid ""
+#| "B<faked>(1)  B<dpkg-buildpackage>(1), B<debuild>(1)  B</usr/share/doc/"
+#| "fakeroot/DEBUG>"
 msgid ""
-"B<faked>(1)  B<dpkg-buildpackage>(1), B<debuild>(1)  B</usr/share/doc/"
+"B<debuild>(1), B<dpkg-buildpackage>(1), B<faked>(1), B</usr/share/doc/"
 "fakeroot/DEBUG>"
 msgstr ""
 "B<faked>(1)  B<dpkg-buildpackage>(1), B<debuild>(1)  B</usr/share/doc/"
@@ -794,20 +838,6 @@ msgstr ""
 #, no-wrap
 msgid "faked"
 msgstr "faked"
-
-# type: TH
-#. type: TH
-#: ../doc/faked.1:16
-#, no-wrap
-msgid "17 June 2004"
-msgstr "17 de Junio de 2004"
-
-# type: TH
-#. type: TH
-#: ../doc/faked.1:16
-#, no-wrap
-msgid "Debian GNU/Linux manual"
-msgstr "Manual Debian GNU/Linux"
 
 # type: Plain text
 #. type: Plain text
@@ -831,13 +861,20 @@ msgstr ""
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:37
+#: ../doc/faked.1:38
+#, fuzzy
+#| msgid ""
+#| "If a fakeroot process wants to change the ownership of a file, then "
+#| "B<faked> is the process that remembers that new owner. If later the same "
+#| "fakeroot process does a stat() for that filename, then the libfakeroot "
+#| "wrapped stat() call will first ask faked for the fake ownership etc of "
+#| "that file, and then report it."
 msgid ""
 "If a fakeroot process wants to change the ownership of a file, then B<faked> "
-"is the process that remembers that new owner. If later the same fakeroot "
+"is the process that remembers that new owner.  If later the same fakeroot "
 "process does a stat() for that filename, then the libfakeroot wrapped stat() "
-"call will first ask faked for the fake ownership etc of that file, and then "
-"report it."
+"call will first ask faked for the fake ownership etc.\\& of that file, and "
+"then report it."
 msgstr ""
 "Si un proceso fakeroot quiere cambiar el propietario de un fichero, B<faked> "
 "es el proceso que recuerda el nuevo propietario. Si después el mismo proceso "
@@ -847,96 +884,103 @@ msgstr ""
 
 # type: TP
 #. type: TP
-#: ../doc/faked.1:39
+#: ../doc/faked.1:40
 #, no-wrap
 msgid "B<--debug>"
 msgstr "B<--debug>"
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:42
+#: ../doc/faked.1:43
 msgid "Print debugging information on stderr."
 msgstr "Muestra información de depurado en stderr."
 
 # type: TP
 #. type: TP
-#: ../doc/faked.1:42
+#: ../doc/faked.1:43
 #, no-wrap
 msgid "B<--foreground>"
 msgstr "B<--foreground>"
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:45
+#: ../doc/faked.1:46
 msgid "Don't fork into the background."
 msgstr "No realiza un fork en segundo plano."
 
 # type: TP
 #. type: TP
-#: ../doc/faked.1:45
-#, no-wrap
-msgid "B<--cleanup \\ number>"
+#: ../doc/faked.1:46
+#, fuzzy, no-wrap
+#| msgid "B<--cleanup \\ number>"
+msgid "B<--cleanup>I<\\ number>"
 msgstr "B<--cleanup \\ número>"
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:48
+#: ../doc/faked.1:49
 msgid "Cleanup the semaphores."
 msgstr "Borra los semáforos."
 
 # type: TP
 #. type: TP
-#: ../doc/faked.1:48
-#, no-wrap
-msgid "B<--key \\ key-number>"
+#: ../doc/faked.1:49
+#, fuzzy, no-wrap
+#| msgid "B<--key \\ key-number>"
+msgid "B<--key>I<\\ key-number>"
 msgstr "B<--key \\ número-llave>"
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:52
+#: ../doc/faked.1:54
+#, fuzzy
+#| msgid ""
+#| "Don't allocate a new communication channel, but use channel specified by "
+#| "key. (If the specified channel doesn't exist, it's created)."
 msgid ""
 "Don't allocate a new communication channel, but use channel specified by "
-"key. (If the specified channel doesn't exist, it's created)."
+"key.  (If the specified channel doesn't exist, it's created)."
 msgstr ""
 "No crea un nuevo canal de comunicación, sino que usa el canal especificado "
 "por la llave. (El canal especificado se crea en caso de no existir)."
 
 # type: TP
 #. type: TP
-#: ../doc/faked.1:52
-#, no-wrap
-msgid "B<--save-file \\ save-file>"
+#: ../doc/faked.1:54
+#, fuzzy, no-wrap
+#| msgid "B<--save-file \\ save-file>"
+msgid "B<--save-file>I<\\ save-file>"
 msgstr "B<--save-file \\ fichero-salvado>"
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:55
+#: ../doc/faked.1:57
 msgid "Save the environment to save-file on exit."
 msgstr "Salva el entorno al salir en fichero-salvado ."
 
 # type: TP
 #. type: TP
-#: ../doc/faked.1:55
+#: ../doc/faked.1:57
 #, no-wrap
 msgid "B<--load>"
 msgstr "B<--load>"
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:58
+#: ../doc/faked.1:60
 msgid "Load a previously saved environment from the standard input."
 msgstr "Carga un entorno previamente salvado desde la entrada estándar."
 
 # type: TP
 #. type: TP
-#: ../doc/faked.1:58
+#: ../doc/faked.1:60
 #, no-wrap
 msgid "B<--unknown-is-real>"
 msgstr "B<--unknown-is-real>"
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:62
+#: ../doc/faked.1:64
 msgid ""
 "Use real ownership of previously-unknown files instead of setting them to "
 "root:root."
@@ -946,23 +990,31 @@ msgstr ""
 
 # type: TP
 #. type: TP
-#: ../doc/faked.1:62
-#, no-wrap
-msgid "B<--port \\ tcp-port>"
+#: ../doc/faked.1:64
+#, fuzzy, no-wrap
+#| msgid "B<--port \\ tcp-port>"
+msgid "B<--port>I<\\ tcp-port>"
 msgstr "B<--port \\ puerto-TCP>"
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:65
+#: ../doc/faked.1:67
 msgid "Use TCP port tcp-port."
 msgstr "Usa el puerto TCP puerto-TCP."
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:76
+#: ../doc/faked.1:82
+#, fuzzy
+#| msgid ""
+#| "None so far. Be warned, though: although I've written quite a few much "
+#| "larger (and smaller) programs, I've never written anything that was as "
+#| "tiny as B<fakeroot>, had as many bugs as B<fakeroot>, and still was as "
+#| "usable as, say, B<fakeroot> version 0.0_3, the first version that could "
+#| "be used to build itself."
 msgid ""
-"None so far. Be warned, though: although I've written quite a few much "
-"larger (and smaller) programs, I've never written anything that was as tiny "
+"None so far.  Be warned, though: although I've written quite a few much "
+"larger (and smaller)  programs, I've never written anything that was as tiny "
 "as B<fakeroot>, had as many bugs as B<fakeroot>, and still was as usable as, "
 "say, B<fakeroot> version 0.0_3, the first version that could be used to "
 "build itself."
@@ -975,23 +1027,41 @@ msgstr ""
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:93
+#: ../doc/faked.1:99
+#, fuzzy
+#| msgid ""
+#| "mostly by J.H.M. Dassen E<lt>jdassen@debian.orgE<gt> mods/additions by "
+#| "joost and Clint."
 msgid ""
-"mostly by J.H.M. Dassen E<lt>jdassen@debian.orgE<gt> mods/additions by joost "
-"and Clint."
+"mostly by J.H.M.\\& Dassen E<lt>I<jdassen@debian.org>E<gt> mods/additions by "
+"joost and Clint."
 msgstr ""
 "la mayor parte de J.H.M. Dassen E<lt>jdassen@debian.orgE<gt> con muchas "
 "modificaciones y añadiduras de joost y Clint."
 
 # type: Plain text
 #. type: Plain text
-#: ../doc/faked.1:97
+#: ../doc/faked.1:103
+#, fuzzy
+#| msgid ""
+#| "B<fakeroot>(1), B<dpkg-buildpackage>(1), B<debuild>(1)  B</usr/share/doc/"
+#| "fakeroot/DEBUG>"
 msgid ""
-"B<fakeroot>(1), B<dpkg-buildpackage>(1), B<debuild>(1)  B</usr/share/doc/"
+"B<fakeroot>(1), B<dpkg-buildpackage>(1), B<debuild>(1), B</usr/share/doc/"
 "fakeroot/DEBUG>"
 msgstr ""
 "B<fakeroot>(1), B<dpkg-buildpackage>(1), B<debuild>(1)  B</usr/share/doc/"
 "fakeroot/DEBUG>"
+
+# type: TH
+#, no-wrap
+#~ msgid "17 June 2004"
+#~ msgstr "17 de Junio de 2004"
+
+# type: TH
+#, no-wrap
+#~ msgid "Debian GNU/Linux manual"
+#~ msgstr "Manual Debian GNU/Linux"
 
 # type: TH
 #~ msgid "6 August 2004"
