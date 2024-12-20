@@ -1,6 +1,20 @@
+fakeroot (1.36.1-1) unstable; urgency=medium
+
+  * New upstream version.
+    - faked.1: patch from Bjarni Ingi Gislason to clean up warnings.
+      closes: #1090782, #1090848
+    - additional man page fixes.  closes: #1027914.
+    - initialize the fake_msg structs in send_get_stat and
+      send_get_stat64.  closes: #983272.
+
+ -- Clint Adams <clint@debian.org>  Fri, 20 Dec 2024 09:28:00 -0500
+
 fakeroot (1.36-1) unstable; urgency=medium
 
   * New upstream version.
+    - patch from Helmut Grohne to fix 32-bit ARM cross-building.
+      closes: #1037979.
+    - cast uint8_t pointers.  closes: #1074365.
 
  -- Clint Adams <clint@debian.org>  Thu, 15 Aug 2024 10:24:17 -0400
 
