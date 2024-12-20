@@ -1,6 +1,6 @@
 /*
   Copyright © 1997, 1998, 1999, 2000, 2001  joost witteveen
-  Copyright © 2002-2020  Clint Adams
+  Copyright © 2002-2024  Clint Adams
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -805,7 +805,7 @@ void send_get_stat(struct stat *st
 		, int ver
 #endif
 		){
-  struct fake_msg buf;
+  struct fake_msg buf = { 0 };
 
 #ifndef FAKEROOT_FAKENET
   if(init_get_msg()!=-1)
@@ -891,7 +891,7 @@ void send_get_stat64(struct stat64 *st
 #endif
                     )
 {
-  struct fake_msg buf;
+  struct fake_msg buf = { 0 };
 
 #ifndef FAKEROOT_FAKENET
   if(init_get_msg()!=-1)
