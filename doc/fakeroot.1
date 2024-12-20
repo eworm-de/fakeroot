@@ -13,23 +13,23 @@
 .sp
 ..
 .\"
-.TH fakeroot 1 "5 October 2014" "Debian Project" "Debian manual"
+.TH fakeroot 1 2024-12-19 "Debian Project" "Debian manual"
 .\" Manpage by J.H.M. Dassen <jdassen@debian.org>
 .\" and Clint Adams <clint@debian.org>
 .SH NAME
 fakeroot \- run a command in an environment faking root privileges for file
 manipulation
 .SH SYNOPSIS
-.B fakeroot 
+.B fakeroot
 .B [\-l|\-\-lib
-.IB library] 
+.IB library]
 .B [\-\-faked
-.IB faked-binary ] 
+.IB faked-binary ]
 .B [\-i
 .IB load-file ]
 .B [\-s
 .IB save-file ]
-.B [\-u|\-\-unknown\-is\-real ]
+.B [\-u|\-\-unknown\-is\-real]
 .B [\-b|\-\-fd\-base ]
 .B [\-h|\-\-help ]
 .B [\-v|\-\-version ]
@@ -40,7 +40,7 @@ manipulation
 runs a command in an environment wherein it appears to have root privileges
 for file manipulation.  This is useful for allowing users to create archives
 (tar, ar, .deb etc.) with files in them with root permissions/ownership.
-Without 
+Without
 .B fakeroot
 one would need to have root privileges to create the constituent files of
 the archives with the correct permissions and ownership, and then pack them
@@ -54,12 +54,12 @@ functions would have had, had the user really been root. These wrapper
 functions are in a shared library
 .B /usr/lib/*/libfakeroot-*.so
 or similar location on your platform.
-The shared object is loaded through the 
+The shared object is loaded through the
 .B LD_PRELOAD
 mechanism of the dynamic loader. (See
 .BR ld.so (8))
 
-If you intend to build packages with 
+If you intend to build packages with
 .BR fakeroot ,
 please try building
 the fakeroot package first: the "debian/rules build" stage has a
@@ -72,7 +72,7 @@ ways.
 Also, note that it's best not to do the building of the binaries
 themselves under fakeroot. Especially configure and friends don't like
 it when the system suddenly behaves differently from what they
-expect. (or, they randomly unset some environment variables, some of
+expect (or, they randomly unset some environment variables, some of
 which fakeroot needs).
 
 .SH OPTIONS
@@ -84,7 +84,7 @@ Specify an alternative wrapper library.
 Specify an alternative binary to use as faked.
 .TP
 .BI [\-\-] \ command
-Any command you want to be ran as fakeroot. Use \(oq\-\-\(cq if in the command
+Any command you want to be run as fakeroot. Use \(oq\-\-\(cq if in the command
 you have other options that may confuse fakeroot's option parsing.
 .TP
 .BI \-s \ save-file
@@ -122,8 +122,8 @@ Display help.
 Display version.
 
 .SH EXAMPLES
-Here is an example session with 
-.BR fakeroot . 
+Here is an example session with
+.BR fakeroot .
 Notice that inside the fake root environment file manipulation that
 requires root privileges succeeds, but is not really happening.
 .CW
@@ -152,11 +152,11 @@ $ ls \-ld hda3
 .CE
 Only the effects that user
 .B joost
-could do anyway happen for real. 
+could do anyway happen for real.
 
 .B fakeroot
-was specifically written to enable users to create Debian GNU/Linux 
-packages (in the 
+was specifically written to enable users to create Debian GNU/Linux
+packages (in the
 .BR deb(5)
 format) without giving them root privileges.
 This can be done by commands like
@@ -173,22 +173,22 @@ privileges, or decrease the system's security.
 .I /usr/lib/*/libfakeroot-*.so
 The shared library containing the wrapper functions.
 .SH ENVIRONMENT
-.B 
+.B
 .IP FAKEROOTKEY
 The key used to communicate with the fakeroot daemon. Any program
-started with the right 
+started with the right
 .B LD_PRELOAD
 and a
 .B FAKEROOTKEY
 of a running daemon will automatically connect to that daemon, and
-have the same "fake" view of the file system's permissions/ownerships.
+have the same "fake" view of the file system's permissions/ownerships
 (assuming the daemon and connecting program were started by the same
-user). 
+user).
 .B
 .IP LD_LIBRARY_PATH
 .B
 .IP LD_PRELOAD
-Fakeroot is implemented by wrapping system calls.  This is
+fakeroot is implemented by wrapping system calls.  This is
 accomplished by setting LD_LIBRARY_PATH=/usr/lib/fakeroot and
 LD_PRELOAD=libfakeroot.so.0.  That library is loaded before the
 system's C library, and so most of the library functions are
@@ -204,8 +204,8 @@ given paths, as in
 .SH LIMITATIONS
 .B
 .IP "Library versions"
-Every command executed within 
-.B fakeroot 
+Every command executed within
+.B fakeroot
 needs to be linked to the same version of the C library as
 .B fakeroot
 itself.
@@ -216,7 +216,7 @@ fakeroot doesn't wrap open(), create(), etc. So, if user
 does either
 .CW
 touch foo
-fakeroot 
+fakeroot
 ls \-al foo
 .CE
 or the other way around,
@@ -232,14 +232,14 @@ while the second case it should have been
 .BR root .
 For the Debian packaging, defaulting to giving all "unknown" files
 uid=gid=0, is always OK. The real way around this is to wrap
-.B open() 
-and 
+.B open()
+and
 .BR create() ,
 but that creates other problems, as demonstrated by the libtricks
 package. This package wrapped many more functions, and tried to do a
 lot more than
 .B fakeroot .
-It turned out that a minor upgrade of libc (from one where the 
+It turned out that a minor upgrade of libc (from one where the
 .BR stat()
 function didn't use
 .BR open()
@@ -247,7 +247,7 @@ to one with a
 .BR stat()
 function that did (in some cases) use
 .BR open() ),
-would cause unexplainable segfaults (that is, the libc6 
+would cause unexplainable segfaults (that is, the libc6
 .BR stat()
 called the wrapped
 .BR open() ,
@@ -293,12 +293,12 @@ Clint Adams
 .TP
 Timo Savola
 .SH MANUAL PAGE
-mostly by J.H.M. Dassen 
-.RI <jdassen@debian.org>
-Rather a lot mods/additions by joost and Clint.
+mostly by J.H.M.\& Dassen
+.RI <jdassen@debian.org>,
+with rather a lot of modifications and additions by joost and Clint.
 .SH "SEE ALSO"
-.BR faked (1)
+.BR debuild (1),
 .BR dpkg\-buildpackage (1),
-.BR debuild (1)
+.BR faked (1),
 .BR /usr/share/doc/fakeroot/DEBUG
 
