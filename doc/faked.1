@@ -13,7 +13,7 @@
 .sp
 ..
 .\"
-.TH faked 1 "17 June 2004" "Debian Project" "Debian GNU/Linux manual"
+.TH faked 1 2024-12-19 "Debian Project" "Debian manual"
 .\" Manpage by J.H.M. Dassen <jdassen@debian.org>
 .\" and Clint Adams
 .SH NAME
@@ -44,15 +44,15 @@ Print debugging information on stderr.
 .B \-\-foreground
 Don't fork into the background.
 .TP
-.B \-\-cleanup \ number
+.BI \-\-cleanup \ number
 Cleanup the semaphores.
 .TP
-.B \-\-key \ key-number
+.BI \-\-key \ key-number
 Don't allocate a new communication channel,
 but use channel specified by key.
 (If the specified channel doesn't exist, it's created).
 .TP
-.B \-\-save\-file \ save-file
+.BI \-\-save\-file \ save-file
 Save the environment to save-file on exit.
 .TP
 .B \-\-load
@@ -62,7 +62,7 @@ Load a previously saved environment from the standard input.
 Use real ownership of previously-unknown files instead of setting them to
 root:root.
 .TP
-.B \-\-port \ tcp-port
+.BI \-\-port \ tcp-port
 Use TCP port tcp-port.
 
 .SH BUGS
