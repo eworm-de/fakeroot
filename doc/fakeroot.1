@@ -5,7 +5,8 @@
 .de CW
 .sp
 .nf
-.ft CW
+.ie \n(.g .ft CR
+.el .ft CW
 ..
 .de CE
 .ft
@@ -21,20 +22,20 @@ fakeroot \- run a command in an environment faking root privileges for file
 manipulation
 .SH SYNOPSIS
 .B fakeroot
-.B [\-l|\-\-lib
-.IB library]
-.B [\-\-faked
-.IB faked-binary ]
-.B [\-i
-.IB load-file ]
-.B [\-s
-.IB save-file ]
-.B [\-u|\-\-unknown\-is\-real]
-.B [\-b|\-\-fd\-base ]
-.B [\-h|\-\-help ]
-.B [\-v|\-\-version ]
-.BI [\-\-]
-.BI [command]
+.RB [ \-l | \-\-lib
+.IR library ]
+.RB [ \-\-faked
+.IR faked-binary ]
+.RB [ \-i
+.IR load-file ]
+.RB [ \-s
+.IR save-file ]
+.RB [ \-u | \-\-unknown\-is\-real ]
+.RB [ \-b | \-\-fd\-base ]
+.RB [ \-h | \-\-help ]
+.RB [ \-v | \-\-version ]
+.RB [ \-\- ]
+.RI [ command ]
 .SH DESCRIPTION
 .B fakeroot
 runs a command in an environment wherein it appears to have root privileges
@@ -102,7 +103,7 @@ for more details.
 Load a fakeroot environment previously saved using \-s from load-file.
 Note that this does not implicitly save the file, use \-s as well for
 that behaviour. Using the same file for both \-i and \-s in a single
-.BR fakeroot
+.B fakeroot
 invocation is safe.
 .TP
 \fB\-u\fR, \fB\-\-unknown\-is\-real\fR
@@ -115,10 +116,10 @@ number to use for TCP connections; this may be important to avoid
 conflicts with the file descriptors used by the programs being run
 under fakeroot.
 .TP
-.BI \-h
+.B \-h
 Display help.
 .TP
-.BI \-v
+.B \-v
 Display version.
 
 .SH EXAMPLES
@@ -157,7 +158,7 @@ could do anyway happen for real.
 .B fakeroot
 was specifically written to enable users to create Debian GNU/Linux
 packages (in the
-.BR deb(5)
+.BR deb (5)
 format) without giving them root privileges.
 This can be done by commands like
 .B dpkg-buildpackage \-rfakeroot
@@ -240,19 +241,19 @@ package. This package wrapped many more functions, and tried to do a
 lot more than
 .B fakeroot .
 It turned out that a minor upgrade of libc (from one where the
-.BR stat()
+.BR stat ()
 function didn't use
-.BR open()
+.BR open ()
 to one with a
-.BR stat()
+.BR stat ()
 function that did (in some cases) use
-.BR open() ),
+.BR open "() ),"
 would cause unexplainable segfaults (that is, the libc6
-.BR stat()
+.BR stat ()
 called the wrapped
-.BR open() ,
+.BR open "() ,"
 which would then call the libc6
-.BR stat() ,
+.BR stat "() ,"
 etc).
 Fixing them wasn't all that easy,
 but once fixed, it was just a matter of time before another function
@@ -260,7 +261,6 @@ started to use open(), never mind trying to port it to a different
 operating system. Thus I decided to keep the number of functions
 wrapped by fakeroot as small as possible, to limit the likelihood
 of \(oqcollisions\(cq.
-.B
 .IP "GNU configure (and other such programs)"
 fakeroot, in effect, is changing the way the system
 behaves. Programs that probe the system like GNU configure may get
@@ -293,12 +293,11 @@ Clint Adams
 .TP
 Timo Savola
 .SH MANUAL PAGE
-mostly by J.H.M.\& Dassen
-.RI <jdassen@debian.org>,
-with rather a lot of modifications and additions by joost and Clint.
+mostly by J.H.M. Dassen
+.BI < jdassen@debian.org >
+with rather a lot of modsifications and additions by joost and Clint.
 .SH "SEE ALSO"
 .BR debuild (1),
 .BR dpkg\-buildpackage (1),
 .BR faked (1),
 .BR /usr/share/doc/fakeroot/DEBUG
-
