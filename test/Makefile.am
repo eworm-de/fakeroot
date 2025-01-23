@@ -2,6 +2,7 @@ AUTOMAKE_OPTIONS=foreign
 
 TESTS =						\
   t.chmod_dev					\
+  t.chmod_symlink				\
   t.chown					\
   t.cp-a					\
   t.echoarg					\
@@ -17,6 +18,7 @@ TESTS =						\
   t.xattr
 
 suffix =
+
 TESTS_ENVIRONMENT =				\
   libfakeroot=libfakeroot-0$(DLSUFFIX)		\
   srcdir=$(srcdir)				\
