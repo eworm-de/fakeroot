@@ -25,9 +25,9 @@ with this.
  libfakeroot_la_LDFLAGS=-release 0
  if MACOSX
  libfakeroot_la_DEPENDENCIES=wrapdef.h wrapstruct.h libfakeroot_time64.la libcommunicate.la libmacosx.la $(LTLIBOBJS)
-@@ -55,7 +55,7 @@ wrapped.h wrapdef.h wrapstruct.h wraptmp
- 	awk -f $(srcdir)/wrapawk < $(srcdir)/wrapfunc.inp
+@@ -56,7 +56,7 @@ wrapped.h: wrapawk wrapfunc.inp
  endif !MACOSX
+ wrapdef.h wrapstruct.h wraptmpf.h: wrapped.h
  
 -libfakeroot.lo:libfakeroot.c wrapdef.h wrapstruct.h wraptmpf.h
 +libfakeroot.lo:libfakeroot.c libfakeroot_time64_entry.c wrapdef.h wrapstruct.h wraptmpf.h
@@ -183,7 +183,7 @@ with this.
    /* If AT_SYMLINK_NOFOLLOW is set in the fchownat call it should
       be when we stat it. */
    INT_STRUCT_STAT st;
-@@ -1089,6 +1123,12 @@ int WRAP_MKNOD MKNOD_ARG(int ver UNUSED,
+@@ -1091,6 +1125,12 @@ int WRAP_MKNOD MKNOD_ARG(int ver UNUSED,
  			 const char *pathname,
  			 mode_t mode, dev_t XMKNOD_FRTH_ARG dev)
  {
@@ -196,7 +196,7 @@ with this.
    INT_STRUCT_STAT st;
    mode_t old_mask=umask(022);
    int fd,r;
-@@ -1127,6 +1167,13 @@ int WRAP_MKNODAT MKNODAT_ARG(int ver UNU
+@@ -1133,6 +1173,13 @@ int WRAP_MKNODAT MKNODAT_ARG(int ver UNU
  			     const char *pathname,
  			     mode_t mode, dev_t XMKNODAT_FIFTH_ARG dev)
  {
@@ -210,7 +210,7 @@ with this.
    INT_STRUCT_STAT st;
    mode_t old_mask=umask(022);
    int fd,r;
-@@ -1405,61 +1452,6 @@ int renameat2(int olddir_fd, const char
+@@ -1415,61 +1462,6 @@ int renameat2(int olddir_fd, const char
  #if __GLIBC_PREREQ(2,33)
  /* Glibc 2.33 exports symbols for these functions in the shared lib */
  
@@ -272,7 +272,7 @@ with this.
    #ifndef NO_WRAP_MKNOD_SYMBOL
    /* glibc exports both mknod and __xmknod */
    int mknod(const char *pathname, mode_t mode, dev_t dev) {
-@@ -2594,7 +2586,7 @@ int statx (int dirfd, const char *path,
+@@ -2604,7 +2596,7 @@ int statx (int dirfd, const char *path,
  
  #ifdef LIBFAKEROOT_DEBUGGING
    if (fakeroot_debug) {
