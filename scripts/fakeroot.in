@@ -75,15 +75,15 @@ while test "X$1" != "X--"; do
        shift
        if test -f "$1"; then
          FAKEDOPTS=$FAKEDOPTS" --load"
-         PIPEIN="<$1"
+         PIPEIN="<'$1'"
        else
          stderr "database file \`$1' does not exist."
        fi
        ;;
     -s)
        shift
-       FAKEDOPTS=$FAKEDOPTS" --save-file $1"
-       [ -p $1 ] || WAITINTRAP=1
+       FAKEDOPTS=$FAKEDOPTS" --save-file '$1'"
+       [ -p "$1" ] || WAITINTRAP=1
        ;;
     -u|--unknown-is-real)
        FAKEDOPTS=$FAKEDOPTS" --unknown-is-real"
