@@ -8,13 +8,14 @@
 # Cronologia traducerii fișierului „fakeroot-man”:
 # Traducerea inițială, făcută de R-GC, pentru versiunea fakeroot 1.32.1-1, oct-2023.
 # Actualizare a traducerii pentru versiunea 1.37-1, făcută de R-GC, mar-2025.
+# Actualizare a traducerii pentru versiunea 1.37.1.1, făcută de R-GC, mar-2025.
 # Actualizare a traducerii pentru versiunea Y, făcută de X, Y(luna-anul).
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: fakeroot 1.37-1\n"
+"Project-Id-Version: fakeroot 1.37.1.1\n"
 "POT-Creation-Date: 2025-03-16 10:30-0400\n"
-"PO-Revision-Date: 2025-03-15 00:11+0100\n"
+"PO-Revision-Date: 2025-03-26 12:48+0100\n"
 "Last-Translator: Remus-Gabriel Chelu <remusgabriel.chelu@disroot.org>\n"
 "Language-Team: Romanian <debian-l10n-romanian@lists.debian.org>\n"
 "Language: ro\n"
@@ -74,20 +75,15 @@ msgstr "REZUMAT"
 
 #. type: Plain text
 #: ../doc/fakeroot.1:39
-#, fuzzy
-#| msgid ""
-#| "B<fakeroot> B<[-l|--lib> I<library]> B<[--faked> I<faked-binary>B<]> B<[-"
-#| "i> I<load-file>B<]> B<[-s> I<save-file>B<]> B<[-u|--unknown-is-real]> B<[-"
-#| "b|--fd-base ]> B<[-h|--help ]> B<[-v|--version ]> B<[--]> B<[command]>"
 msgid ""
 "B<fakeroot> [B<-l>|B<--lib> I<library>] [B<--faked> I<faked-binary>] [B<-i> "
 "I<load-file>] [B<-s> I<save-file>] [B<-u>|B<--unknown-is-real>] [B<-b>|B<--"
 "fd-base>] [B<-h>|B<--help>] [B<-v>|B<--version>] [B<-->] [I<command>]"
 msgstr ""
-"B<fakeroot> B<[-l|--lib> I<library]> B<[--faked> I<binar_precum_faked>B<]> "
-"B<[-i> I<fișier-încărcare>B<]> B<[-s> I<fișier-de-salvare>B<]> B<[-u|--"
-"unknown-is-real]> B<[-b|--fd-base ]> B<[-h|--help ]> B<[-v|--version ]> "
-"B<[--]> B<[comanda]>"
+"B<fakeroot> [B<-l>|B<--lib> I<biblioteca>] [B<--faked> "
+"I<binar_precum_faked>] [B<-i> I<fișier-încărcare>] [B<-s> I<fișier-de-"
+"salvare>] [B<-u>|B<--unknown-is-real>] [B<-b>|B<--fd-base>] [B<-h>|B<--"
+"help>] [B<-v>|B<--version>] [B<-->] [I<comanda>]"
 
 #. type: SH
 #: ../doc/fakeroot.1:39 ../doc/faked.1:30
@@ -390,13 +386,6 @@ msgstr ""
 
 #. type: Plain text
 #: ../doc/fakeroot.1:169
-#, fuzzy
-#| msgid ""
-#| "B<fakeroot> was specifically written to enable users to create Debian GNU/"
-#| "Linux packages (in the B<deb(5)> format) without giving them root "
-#| "privileges.  This can be done by commands like B<dpkg-buildpackage "
-#| "-rfakeroot> or B<debuild -rfakeroot> (actually, -rfakeroot is default in "
-#| "debuild nowadays, so you don't need that argument)."
 msgid ""
 "B<fakeroot> was specifically written to enable users to create Debian GNU/"
 "Linux packages (in the B<deb>(5)  format) without giving them root "
@@ -405,7 +394,7 @@ msgid ""
 "debuild nowadays, so you don't need that argument)."
 msgstr ""
 "B<fakeroot> a fost scris special pentru a permite utilizatorilor să creeze "
-"pachete Debian GNU/Linux (în formatul B<deb(5)>) fără a le oferi privilegii "
+"pachete Debian GNU/Linux (în formatul B<deb>(5)) fără a le oferi privilegii "
 "de root.  Acest lucru se poate face prin comenzi precum B<dpkg-buildpackage "
 "-rfakeroot> sau B<debuild -rfakeroot> (de fapt, „-rfakeroot” este implicit "
 "în «debuild» în momentul de față, așa că nu mai aveți nevoie de acest "
@@ -567,24 +556,6 @@ msgstr ""
 
 #. type: Plain text
 #: ../doc/fakeroot.1:264
-#, fuzzy
-#| msgid ""
-#| "fakeroot has no way of knowing that in the first case, the owner of foo "
-#| "really should be B<joost> while the second case it should have been "
-#| "B<root>.  For the Debian packaging, defaulting to giving all \"unknown\" "
-#| "files uid=gid=0, is always OK. The real way around this is to wrap "
-#| "B<open()> and B<create()>, but that creates other problems, as "
-#| "demonstrated by the libtricks package. This package wrapped many more "
-#| "functions, and tried to do a lot more than B<fakeroot .> It turned out "
-#| "that a minor upgrade of libc (from one where the B<stat()> function "
-#| "didn't use B<open()> to one with a B<stat()> function that did (in some "
-#| "cases) use B<open()>), would cause unexplainable segfaults (that is, the "
-#| "libc6 B<stat()> called the wrapped B<open()>, which would then call the "
-#| "libc6 B<stat()>, etc).  Fixing them wasn't all that easy, but once fixed, "
-#| "it was just a matter of time before another function started to use "
-#| "open(), never mind trying to port it to a different operating system. "
-#| "Thus I decided to keep the number of functions wrapped by fakeroot as "
-#| "small as possible, to limit the likelihood of \\(oqcollisions\\(cq."
 msgid ""
 "fakeroot has no way of knowing that in the first case, the owner of foo "
 "really should be B<joost> while the second case it should have been "
@@ -605,17 +576,17 @@ msgid ""
 msgstr ""
 "«fakeroot» nu are cum să știe că, în primul caz, proprietarul lui foo ar "
 "trebui să fie B<joost>, în timp ce în al doilea caz ar fi trebuit să fie "
-"B<root>.  În cazul pachetului Debian, este întotdeauna în regulă să se "
+"B<root>. În cazul pachetului Debian, este întotdeauna în regulă să se "
 "atribuie în mod implicit tuturor fișierelor „necunoscute” uid=gid=0. "
 "Adevărata modalitate de a ocoli acest lucru este de a învălui B<open()> și "
 "B<create()>, dar acest lucru creează alte probleme, după cum demonstrează "
 "pachetul „libtricks”. Acest pachet a învăluit mult mai multe funcții și a "
-"încercat să facă mult mai multe decât B<fakeroot . > S-a dovedit că o "
-"actualizare minoră a „libc” (de la una în care funcția B<stat()> nu folosea "
-"B<open()> la una cu o funcție B<stat()> care folosea (în unele cazuri) "
-"B<open()>), ar fi cauzat erori de segmentare inexplicabile (adică, „libc6” "
-"B<stat()> a apelat B<open()> învăluit, care ar fi apelat apoi „libc6” "
-"B<stat()>, etc).  Corectarea lor nu a fost chiar atât de ușoară, dar odată "
+"încercat să facă mult mai multe decât B<fakeroot>. S-a dovedit că o "
+"actualizare minoră a „libc” (de la una în care funcția B<stat>() nu folosea "
+"B<open>() la una cu o funcție B<stat>() care folosea (în unele cazuri) "
+"B<open>()), ar fi cauzat erori de segmentare inexplicabile (adică, „libc6” "
+"B<stat>() a apelat B<open>() învăluit, care ar fi apelat apoi „libc6” "
+"B<stat>(), etc). Corectarea lor nu a fost chiar atât de ușoară, dar odată "
 "rezolvate, era doar o chestiune de timp până când o altă funcție începea să "
 "folosească open(), fără a mai vorbi de încercarea de a transpune această "
 "bibliotecă pe un alt sistem de operare. Astfel, am decis să păstrez numărul "
@@ -624,10 +595,9 @@ msgstr ""
 
 #. type: IP
 #: ../doc/fakeroot.1:264
-#, fuzzy, no-wrap
-#| msgid "B<GNU configure (and other such programs)>"
+#, no-wrap
 msgid "GNU configure (and other such programs)"
-msgstr "B<GNU configure (și alte programe de acest tip)>"
+msgstr "GNU configure (și alte programe de acest tip)"
 
 #. type: Plain text
 #: ../doc/fakeroot.1:272
@@ -733,16 +703,13 @@ msgstr "PAGINA DE MANUAL"
 
 #. type: Plain text
 #: ../doc/fakeroot.1:299
-#, fuzzy
-#| msgid ""
-#| "mostly by J.H.M.\\& Dassen E<lt>jdassen@debian.orgE<gt>, with rather a "
-#| "lot of modifications and additions by joost and Clint."
 msgid ""
 "mostly by J.H.M. Dassen B<E<lt>>I<jdassen@debian.org>B<E<gt>> with rather a "
 "lot of modsifications and additions by joost and Clint."
 msgstr ""
-"în cea mai mare parte scrisă de J.H.M. Dassen E<lt>jdassen@debian.orgE<gt>, "
-"cu o mulțime de modificări și adăugiri de joost și Clint."
+"în cea mai mare parte scrisă de J.H.M. Dassen "
+"B<E<lt>>I<jdassen@debian.org>B<E<gt>>, cu o mulțime de modificări și "
+"adăugiri de joost și Clint."
 
 #. type: SH
 #: ../doc/fakeroot.1:299 ../doc/faked.1:99
