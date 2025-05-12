@@ -5,9 +5,9 @@
 # Américo Monteiro <a_monteiro@gmx.com>, 2014 - 2025.
 msgid ""
 msgstr ""
-"Project-Id-Version: fakeroot 1.26-1\n"
+"Project-Id-Version: fakeroot 1.37.1.1-1\n"
 "POT-Creation-Date: 2025-03-16 10:30-0400\n"
-"PO-Revision-Date: 2025-03-08 22:39+0000\n"
+"PO-Revision-Date: 2025-04-30 10:58+0200\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
 "Language: pt\n"
@@ -66,19 +66,14 @@ msgstr "SINOPSE"
 
 #. type: Plain text
 #: ../doc/fakeroot.1:39
-#, fuzzy
-#| msgid ""
-#| "B<fakeroot> B<[-l|--lib> I<library]> B<[--faked> I<faked-binary>B<]> B<[-"
-#| "i> I<load-file>B<]> B<[-s> I<save-file>B<]> B<[-u|--unknown-is-real]> B<[-"
-#| "b|--fd-base ]> B<[-h|--help ]> B<[-v|--version ]> B<[--]> B<[command]>"
 msgid ""
 "B<fakeroot> [B<-l>|B<--lib> I<library>] [B<--faked> I<faked-binary>] [B<-i> "
 "I<load-file>] [B<-s> I<save-file>] [B<-u>|B<--unknown-is-real>] [B<-b>|B<--"
 "fd-base>] [B<-h>|B<--help>] [B<-v>|B<--version>] [B<-->] [I<command>]"
 msgstr ""
-"B<fakeroot> B<[-l|--lib> I<library]> B<[--faked> I<faked-binary>B<]> B<[-i> "
-"I<load-file>B<]> B<[-s> I<save-file>B<]> B<[-u|--unknown-is-real]> B<[-b|--"
-"fd-base ]> B<[-h|--help ]> B<[-v|--version ]> B<[--]> B<[command]>"
+"B<fakeroot> [B<-l>|B<--lib> I<library>] [B<--faked> I<faked-binary>] [B<-i> "
+"I<load-file>] [B<-s> I<save-file>] [B<-u>|B<--unknown-is-real>] [B<-b>|B<--"
+"fd-base>] [B<-h>|B<--help>] [B<-v>|B<--version>] [B<-->] [I<command>]"
 
 #. type: SH
 #: ../doc/fakeroot.1:39 ../doc/faked.1:30
@@ -377,13 +372,6 @@ msgstr ""
 
 #. type: Plain text
 #: ../doc/fakeroot.1:169
-#, fuzzy
-#| msgid ""
-#| "B<fakeroot> was specifically written to enable users to create Debian GNU/"
-#| "Linux packages (in the B<deb(5)> format) without giving them root "
-#| "privileges.  This can be done by commands like B<dpkg-buildpackage "
-#| "-rfakeroot> or B<debuild -rfakeroot> (actually, -rfakeroot is default in "
-#| "debuild nowadays, so you don't need that argument)."
 msgid ""
 "B<fakeroot> was specifically written to enable users to create Debian GNU/"
 "Linux packages (in the B<deb>(5)  format) without giving them root "
@@ -392,8 +380,8 @@ msgid ""
 "debuild nowadays, so you don't need that argument)."
 msgstr ""
 "B<fakeroot> foi especificamente escrito para permitir aos utilizadores "
-"criarem pacotes Debian GNU/Linux (no formato B<deb(5)>) sem lhes dar "
-"privilégios de root. Isto pode ser feito por comandos como B<dpkg-"
+"criarem pacotes Debian GNU/Linux (no formato B<deb>(5)) sem lhes dar "
+"privilégios de root.  Isto pode ser feito por comandos como B<dpkg-"
 "buildpackage -rfakeroot> ou B<debuild -rfakeroot> (na realidade, -rfakeroot "
 "é predefinição no debuild nos dias que correm, por isso você não precisa "
 "desse argumento)."
@@ -481,7 +469,7 @@ msgstr ""
 "fakeroot é implementado ao envolver chamadas do sistema. Isto é conseguido "
 "ao definir LD_LIBRARY_PATH=/usr/lib/fakeroot e LD_PRELOAD=libfakeroot.so.0. "
 "Essa biblioteca é carregada antes da biblioteca C do sistema, e assim a "
-"maioria das funções da biblioteca são interceptadas por ela. Você precisa de "
+"maioria das funções da biblioteca são intercetadas por ela. Você precisa de "
 "definir ou B<LD_LIBRARY_PATH> ou B<LD_PRELOAD> de dentro de um ambiente "
 "fakeroot, deverá ser definido em relação aos caminhos fornecidos, como em "
 "B<LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/foo/bar/>"
@@ -552,24 +540,6 @@ msgstr ""
 
 #. type: Plain text
 #: ../doc/fakeroot.1:264
-#, fuzzy
-#| msgid ""
-#| "fakeroot has no way of knowing that in the first case, the owner of foo "
-#| "really should be B<joost> while the second case it should have been "
-#| "B<root>.  For the Debian packaging, defaulting to giving all \"unknown\" "
-#| "files uid=gid=0, is always OK. The real way around this is to wrap "
-#| "B<open()> and B<create()>, but that creates other problems, as "
-#| "demonstrated by the libtricks package. This package wrapped many more "
-#| "functions, and tried to do a lot more than B<fakeroot .> It turned out "
-#| "that a minor upgrade of libc (from one where the B<stat()> function "
-#| "didn't use B<open()> to one with a B<stat()> function that did (in some "
-#| "cases) use B<open()>), would cause unexplainable segfaults (that is, the "
-#| "libc6 B<stat()> called the wrapped B<open()>, which would then call the "
-#| "libc6 B<stat()>, etc).  Fixing them wasn't all that easy, but once fixed, "
-#| "it was just a matter of time before another function started to use "
-#| "open(), never mind trying to port it to a different operating system. "
-#| "Thus I decided to keep the number of functions wrapped by fakeroot as "
-#| "small as possible, to limit the likelihood of \\(oqcollisions\\(cq."
 msgid ""
 "fakeroot has no way of knowing that in the first case, the owner of foo "
 "really should be B<joost> while the second case it should have been "
@@ -588,30 +558,29 @@ msgid ""
 "wrapped by fakeroot as small as possible, to limit the likelihood of \\"
 "(oqcollisions\\(cq."
 msgstr ""
-"No primeiro caso o fakeroot não tem maneira de saber isso, o dono de foo "
+"Em primeiro lugar o fakeroot não tem maneira de saber isso, o dono de foo "
 "deverá realmente ser B<joost> enquanto no segundo caso deveria ter sido "
 "B<root>. Para o empacotamento de Debian, a predefinição de dar a todos os "
 "ficheiros \"desconhecidos\" uid=gid=0, está sempre OK. A maneira real para "
-"contornar isto é envolver B<open()> e B<create()>, mas isso cria outros "
+"contornar isto é envolver B<open>() e B<create>(), mas isso cria outros "
 "problemas, como demonstrado pelo pacote libtricks. Este pacote envolvia "
 "muitas mais funções, e tentava fazer muito mais do que o B<fakeroot .>. "
 "Aconteceu que uma actualização menor da libc (de um caso em que a função "
-"B<stat()> não usava B<open()> para um com uma função B<stat()> que usava (em "
-"alguns casos) B<open()>), veio a causar falhas de segmentação inexplicáveis "
-"(isto é, o B<stat()> da libc6 chamava o B<open()> envolvido, o qual iria "
-"então chamar a B<stat()> da libc6, etc.). Corrigir isto não foi lá muito "
+"B<stat>() não usava B<open>() para um com uma função B<stat>() que usava (em "
+"alguns casos) B<open>()), veio a causar falhas de segmentação inexplicáveis "
+"(isto é, o B<stat>() da libc6 chamava o B<open>() envolvido, o qual iria "
+"então chamar a B<stat>() da libc6, etc.). Corrigir isto não foi lá muito "
 "fácil, mas após corrigido, foi apenas uma questão de tempo antes de outra "
-"função passar a usar open(), e esqueçam de tentar portá-lo para outro "
+"função passar a usar B<open>(), e esqueçam de tentar porta-lo para outro "
 "sistema operativo diferente. Assim Eu decidi manter o número de funções "
 "envolvidas pelo fakeroot o mais pequeno possível, para limitar a "
 "possibilidade de \\(oqcollisions\\(cq."
 
 #. type: IP
 #: ../doc/fakeroot.1:264
-#, fuzzy, no-wrap
-#| msgid "B<GNU configure (and other such programs)>"
+#, no-wrap
 msgid "GNU configure (and other such programs)"
-msgstr "B<configure do GNU (e outros programas como tal)>"
+msgstr "GNU configure (e outros programas como tal)"
 
 #. type: Plain text
 #: ../doc/fakeroot.1:272
@@ -716,16 +685,12 @@ msgstr "PÁGINA DE MANUAL"
 
 #. type: Plain text
 #: ../doc/fakeroot.1:299
-#, fuzzy
-#| msgid ""
-#| "mostly by J.H.M.\\& Dassen E<lt>jdassen@debian.orgE<gt>, with rather a "
-#| "lot of modifications and additions by joost and Clint."
 msgid ""
 "mostly by J.H.M. Dassen B<E<lt>>I<jdassen@debian.org>B<E<gt>> with rather a "
 "lot of modsifications and additions by joost and Clint."
 msgstr ""
-"a maioria por J.H.M. Dassen E<lt>jdassen@debian.orgE<gt>, com também "
-"bastantes modificações e adições por joost e Clint."
+"a maioria por J.H.M. Dassen B<E<lt>>I<jdassen@debian.org>B<E<gt>> com uma "
+"grande quantidade de modificações e adições por joost e Clint."
 
 #. type: SH
 #: ../doc/fakeroot.1:299 ../doc/faked.1:99
