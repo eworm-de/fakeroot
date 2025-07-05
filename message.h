@@ -26,16 +26,24 @@
 # endif
 #endif
 
-/* On Solaris, use the native htonll(n)/ntohll(n) */
-#if !defined(sun) && !defined(_NETINET_IN_H)
-#if __BYTE_ORDER == __BIG_ENDIAN
+#ifdef HAVE_ENDIAN_H
+# include <endian.h>
+#elif defined(HAVE_MACHINE_ENDIAN_H)
+# include <machine/endian.h>
+#else
+# error No endian header
+#endif
+
+/* On Solaris and macOS, use the native htonll(n)/ntohll(n) */
+#if !defined(sun) && !defined(__APPLE__) && !defined(_NETINET_IN_H)
+#if BYTE_ORDER == BIG_ENDIAN
 # define htonll(n)  (n)
 # define ntohll(n)  (n)
-#elif __BYTE_ORDER == __LITTLE_ENDIAN
+#elif BYTE_ORDER == LITTLE_ENDIAN
 # define htonll(n)  ((((uint64_t) htonl(n)) << 32LL) | htonl((n) >> 32LL))
 # define ntohll(n)  ((((uint64_t) ntohl(n)) << 32LL) | ntohl((n) >> 32LL))
 #endif
-#endif /* !defined(sun) && !defined(_NETINET_IN_H) */
+#endif /* !defined(sun) && !defined(__APPLE__) && !defined(_NETINET_IN_H) */
 
 /* Endianness-agnostic swappers from byteswap.h */
 #define bswaps(x) \
