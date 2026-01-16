@@ -21,7 +21,7 @@
    In this file, 'struct stat' is an alias for 'struct stat64'.
 */
 #include <sys/types.h>
-#if !__DARWIN_ONLY_64_BIT_INO_T
+#ifndef _DARWIN_FEATURE_ONLY_64_BIT_INODE
 #define _DARWIN_USE_64_BIT_INODE
 
 #include "config.h"
@@ -145,5 +145,5 @@ FTSENT *fts_children$INODE64(FTS *ftsp,
 }
 #endif /* HAVE_FTS_READ */
 #endif /* MAC_OS_X_VERSION_MIN_REQUIRED >= MAC_OS_X_VERSION_10_5 */
-#endif /* !__DARWIN_ONLY_64_BIT_INO_T */
+#endif /* ifndef _DARWIN_FEATURE_ONLY_64_BIT_INODE */
 #endif /* ifdef __APPLE__ */
