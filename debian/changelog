@@ -1,3 +1,11 @@
+fakeroot (1.38-1) unstable; urgency=medium
+
+  * New upstream version.
+    - Patch from Janneke Nieuwenhuizen to fix xattr handling.
+      closes: #1136815
+
+ -- Clint Adams <clint@debian.org>  Sat, 16 May 2026 18:36:27 -0400
+
 fakeroot (1.37.2-1) unstable; urgency=medium
 
   * New upstream version.
