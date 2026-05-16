@@ -41,10 +41,10 @@ with this.
    Copyright © 2002-2020  Clint Adams
    Copyright © 2012 Mikhail Gusarov
 +  Copyright © 2024 Chris Hofstaedtler
+   Copyright © 2026 Janneke Nieuwenhuizen <janneke@gnu.org>
  
      This program is free software: you can redistribute it and/or modify
-     it under the terms of the GNU General Public License as published by
-@@ -63,6 +64,7 @@
+@@ -64,6 +65,7 @@
  
  #include "config.h"
  #include "communicate.h"
@@ -52,7 +52,7 @@ with this.
  
  #ifdef __APPLE__
  /* The *xattr functions are currently disabled on __APPLE__ since the prototypes
-@@ -95,32 +97,39 @@
+@@ -98,32 +100,39 @@
  #define SEND_GET_XATTR64(a,b,c) send_get_xattr64(a,b)
  #endif
  
@@ -114,7 +114,7 @@ with this.
  #ifdef STAT64_SUPPORT
  #define INT_STRUCT_STAT struct stat64
  #define INT_NEXT_STAT(a,b) NEXT_STAT64(_STAT_VER,a,b)
-@@ -140,6 +149,7 @@
+@@ -143,6 +152,7 @@
  #define INT_SEND_GET_XATTR(a,b) SEND_GET_XATTR(a,b,_STAT_VER)
  #define INT_SEND_GET_STAT(a,b) SEND_GET_STAT(a,b)
  #endif
@@ -122,7 +122,7 @@ with this.
  
  #include <sys/types.h>
  #include <stdlib.h>
-@@ -215,7 +225,6 @@ extern int unsetenv (const char *name);
+@@ -218,7 +228,6 @@ extern int unsetenv (const char *name);
  #undef __lxstat64
  #undef _FILE_OFFSET_BITS
  
@@ -130,7 +130,7 @@ with this.
  #ifndef AT_EMPTY_PATH
  #define AT_EMPTY_PATH 0
  #endif
-@@ -716,6 +725,12 @@ int WRAP_FSTATAT FSTATAT_ARG(int ver,
+@@ -719,6 +728,12 @@ int WRAP_FSTATAT FSTATAT_ARG(int ver,
  
  
    int r;
@@ -143,7 +143,7 @@ with this.
  
    r=NEXT_FSTATAT(ver, dir_fd, path, st, flags);
    if(r)
-@@ -793,6 +808,11 @@ int WRAP_FSTATAT64 FSTATAT64_ARG(int ver
+@@ -796,6 +811,11 @@ int WRAP_FSTATAT64 FSTATAT64_ARG(int ver
  
  
    int r;
@@ -155,7 +155,7 @@ with this.
  
    r=NEXT_FSTATAT64(ver, dir_fd, path, st, flags);
    if(r)
-@@ -897,6 +917,12 @@ int fchown(int fd, uid_t owner, gid_t gr
+@@ -900,6 +920,12 @@ int fchown(int fd, uid_t owner, gid_t gr
    INT_STRUCT_STAT st;
    int r;
  
@@ -168,7 +168,7 @@ with this.
    r=INT_NEXT_FSTAT(fd, &st);
    if(r)
      return r;
-@@ -920,6 +946,14 @@ int fchown(int fd, uid_t owner, gid_t gr
+@@ -923,6 +949,14 @@ int fchown(int fd, uid_t owner, gid_t gr
  #ifdef HAVE_FCHOWNAT
  int fchownat(int dir_fd, const char *path, uid_t owner, gid_t group, int flags) {
    int r;
@@ -183,7 +183,7 @@ with this.
    /* If AT_SYMLINK_NOFOLLOW is set in the fchownat call it should
       be when we stat it. */
    INT_STRUCT_STAT st;
-@@ -1091,6 +1125,12 @@ int WRAP_MKNOD MKNOD_ARG(int ver UNUSED,
+@@ -1094,6 +1128,12 @@ int WRAP_MKNOD MKNOD_ARG(int ver UNUSED,
  			 const char *pathname,
  			 mode_t mode, dev_t XMKNOD_FRTH_ARG dev)
  {
@@ -196,7 +196,7 @@ with this.
    INT_STRUCT_STAT st;
    mode_t old_mask=umask(022);
    int fd,r;
-@@ -1133,6 +1173,13 @@ int WRAP_MKNODAT MKNODAT_ARG(int ver UNU
+@@ -1136,6 +1176,13 @@ int WRAP_MKNODAT MKNODAT_ARG(int ver UNU
  			     const char *pathname,
  			     mode_t mode, dev_t XMKNODAT_FIFTH_ARG dev)
  {
@@ -210,7 +210,7 @@ with this.
    INT_STRUCT_STAT st;
    mode_t old_mask=umask(022);
    int fd,r;
-@@ -1415,61 +1462,6 @@ int renameat2(int olddir_fd, const char
+@@ -1418,61 +1465,6 @@ int renameat2(int olddir_fd, const char
  #if __GLIBC_PREREQ(2,33)
  /* Glibc 2.33 exports symbols for these functions in the shared lib */
  
@@ -272,7 +272,7 @@ with this.
    #ifndef NO_WRAP_MKNOD_SYMBOL
    /* glibc exports both mknod and __xmknod */
    int mknod(const char *pathname, mode_t mode, dev_t dev) {
-@@ -2604,7 +2596,7 @@ int statx (int dirfd, const char *path,
+@@ -2693,7 +2685,7 @@ int statx (int dirfd, const char *path,
  
  #ifdef LIBFAKEROOT_DEBUGGING
    if (fakeroot_debug) {
