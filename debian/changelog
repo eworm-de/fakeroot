@@ -1,3 +1,17 @@
+fakeroot (1.38.1-1) unstable; urgency=medium
+
+  [ Janneke Nieuwenhuizen ]
+  * Respect r > 0 success values for get/list xattrs,
+    closes: #1137058.
+  * test: Add t.xattr2: Does fakeroot setfattr user.* change the
+    file-system?
+
+  [ Clint Adams ]
+  * Patch from Sebastian van Ohr to fix unknown file handling
+    in process_setxattr.  closes: #1031355.
+
+ -- Clint Adams <clint@debian.org>  Wed, 20 May 2026 17:37:08 -0400
+
 fakeroot (1.38-1) unstable; urgency=medium
 
   * New upstream version.
