@@ -15,7 +15,8 @@ TESTS =						\
   t.tar						\
   t.touchinstall				\
   t.truereturn					\
-  t.xattr
+  t.xattr					\
+  t.xattr2
 
 suffix =
 
