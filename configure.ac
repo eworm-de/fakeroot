@@ -88,6 +88,20 @@ if test $ac_cv_dbformat = "path"; then
 AC_DEFINE_UNQUOTED(FAKEROOT_DB_PATH, [1])
 fi
 
+AC_MSG_CHECKING([which shell should be used in the shebang line])
+AH_TEMPLATE([SHEBANG_SHELL], [shell to use in the shebang line of the fakeroot script])
+AC_ARG_WITH([sh],
+	    AS_HELP_STRING([--with-sh@<:@=SHELL@:>@],
+			   [fakeroot script shebang shell]),
+	    [ac_cv_shebang_shell=${withval}],
+	    [ac_cv_shebang_shell=${CONFIG_SHELL:-/bin/sh}])
+if test x$ac_cv_shebang_shell = xyes; then
+AC_SUBST([SHEBANG_SHELL], [/bin/sh])
+else
+AC_SUBST([SHEBANG_SHELL], [$ac_cv_shebang_shell])
+fi
+AC_MSG_RESULT([$SHEBANG_SHELL])
+
 dnl Checks for programs.
 
 dnl Checks for libraries.
