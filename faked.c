@@ -1547,17 +1547,21 @@ int main(int argc, char **argv){
     if ((pid=fork()) == 0){
       int fl;
       int num_fds = getdtablesize();
+      int cr_ret = -1;
 
       fflush(stdout);
 
 #ifdef HAVE_CLOSE_RANGE
 # ifdef FAKEROOT_FAKENET
-      close_range(0, sd-1, 0);
-      close_range(sd+1, num_fds, 0);
+      cr_ret = close_range(0, sd-1, 0);
+      if (cr_ret == 0)
+        cr_ret = close_range(sd+1, num_fds, 0);
 # else /* !FAKEROOT_FAKENET */
-      close_range(0, num_fds, 0);
+      cr_ret = close_range(0, num_fds, 0);
 # endif
-      if (errno == ENOSYS) {
+      /* Fall back to the explicit loop on any failure (e.g. EPERM
+         from a Docker/seccomp sandbox), not just ENOSYS. */
+      if (cr_ret != 0) {
 #endif /* HAVE_CLOSE_RANGE */
 
       /* This is the child closing its file descriptors. */
