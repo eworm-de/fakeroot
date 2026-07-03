@@ -14,9 +14,9 @@
 #include <dlfcn.h>
 #include <stdio.h>
 #ifndef FAKEROOT_FAKENET
-#include <sys/ipc.h>
-#include <sys/msg.h>
-#include <sys/sem.h>
+# include <sys/ipc.h>
+# include <sys/msg.h>
+# include <sys/sem.h>
 #endif /* ! FAKEROOT_FAKENET */
 #include <fcntl.h>
 #include <unistd.h>
