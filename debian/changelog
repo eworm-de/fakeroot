@@ -1,3 +1,14 @@
+fakeroot (2.0-1) unstable; urgency=medium
+
+  [ Clint Adams ]
+  * New upstream version.
+    - preliminary nftw support.  closes: #1081976.
+
+  [ Maciej Andrzejewski ]
+  * [PATCH] faked: fall back to close() loop on any close_range() failure
+
+ -- Clint Adams <clint@debian.org>  Fri, 03 Jul 2026 16:51:55 -0400
+
 fakeroot (1.38.1-1) unstable; urgency=medium
 
   [ Janneke Nieuwenhuizen ]
