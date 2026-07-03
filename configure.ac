@@ -1,12 +1,12 @@
 dnl Process this file with autoconf to produce a configure script.
 AC_INIT([fakeroot],[FAKEROOT_VERSION],[schizo@debian.org],[fakeroot])
-AC_PREREQ(2.59)
+AC_PREREQ(2.61)
+LT_PREREQ(2.1a)
 AC_CANONICAL_TARGET
 AM_INIT_AUTOMAKE
 AM_MAINTAINER_MODE
 AC_CONFIG_HEADERS([config.h])
 AC_PROG_MAKE_SET
-AM_PROG_LIBTOOL
 LT_INIT
 LT_LANG(C)
 
@@ -285,10 +285,10 @@ dnl
 dnl  for WRAPPED in _${PRE}${FUNC}; do
 dnl    FOUND=$WRAPPED
     if test -n "$FOUND"; then
-      PF=`echo ${PRE}${FUNC}| tr '[a-z]' '[A-Z]'` 
-      DEFINE_WRAP=`echo wrap_${PRE}${FUNC}| tr '[a-z]' '[A-Z]'` 
-      DEFINE_NEXT=`echo wrap_${FOUND}| tr '[a-z]' '[A-Z]'` 
-      DEFINE_ARG=`echo wrap_${FOUND}| tr '[a-z]' '[A-Z]'` 
+      PF=[`echo ${PRE}${FUNC}| tr '[a-z]' '[A-Z]'`] 
+      DEFINE_WRAP=[`echo wrap_${PRE}${FUNC}| tr '[a-z]' '[A-Z]'`] 
+      DEFINE_NEXT=[`echo wrap_${FOUND}| tr '[a-z]' '[A-Z]'`] 
+      DEFINE_ARG=[`echo wrap_${FOUND}| tr '[a-z]' '[A-Z]'`] 
       AC_DEFINE_UNQUOTED(WRAP_${PF}, $FOUND)
       AC_DEFINE_UNQUOTED(WRAP_${PF}_QUOTE, "$FOUND")
       AC_DEFINE_UNQUOTED(TMP_${PF}, tmp_$FOUND)
