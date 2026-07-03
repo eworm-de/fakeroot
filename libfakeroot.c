@@ -165,6 +165,9 @@
 #if HAVE_FTS_H
 #include <fts.h>
 #endif /* HAVE_FTS_H */
+#if HAVE_FTW_H
+#include <ftw.h>
+#endif /* HAVE_FTW_H */
 #ifdef HAVE_SYS_SYSMACROS_H
 # include <sys/sysmacros.h>
 #endif
@@ -2268,6 +2271,50 @@ FTSENT *fts_children(FTS *ftsp, int options) {
   return first;
 }
 #endif /* HAVE_FTS_CHILDREN */
+
+#ifdef HAVE_NFTW
+struct nftw_ctx {
+  int (*callback)(const char *, const struct stat *, int, struct FTW *);
+  struct nftw_ctx *previous;
+};
+
+static __thread struct nftw_ctx *current_nftw_ctx;
+
+static int fakeroot_nftw_callback(const char *path, const struct stat *st,
+                                  int typeflag, struct FTW *ftwbuf)
+{
+  struct nftw_ctx *ctx = current_nftw_ctx;
+  struct stat fake_st;
+
+  if (!ctx || !ctx->callback) {
+    errno = EINVAL;
+    return -1;
+  }
+
+  if (!st || typeflag == FTW_NS) {
+    return ctx->callback(path, st, typeflag, ftwbuf);
+  }
+
+  fake_st = *st;
+  SEND_GET_STAT(&fake_st, _STAT_VER);
+
+  return ctx->callback(path, &fake_st, typeflag, ftwbuf);
+}
+
+int nftw(const char *path,
+         int (*fn)(const char *, const struct stat *, int, struct FTW *),
+         int fd_limit, int flags)
+{
+  struct nftw_ctx ctx = {.callback = fn, .previous = current_nftw_ctx};
+  int r;
+
+  current_nftw_ctx = &ctx;
+  r = next_nftw(path, fakeroot_nftw_callback, fd_limit, flags);
+  current_nftw_ctx = ctx.previous;
+
+  return r;
+}
+#endif /* HAVE_NFTW */
 
 #ifdef __APPLE__
 #ifdef __LP64__

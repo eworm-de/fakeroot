@@ -256,6 +256,11 @@ fts_children$INODE64;FTSENT *;(FTS *ftsp, int options);(ftsp, options)
 #endif /* ifdef __APPLE__ */
 #endif /* HAVE_FTS_CHILDREN */
 
+#ifdef HAVE_NFTW
+#include <ftw.h>
+nftw;int;(const char *path, int (*fn)(const char *, const struct stat *, int, struct FTW *), int fd_limit, int flags);(path, fn, fd_limit, flags)
+#endif /* HAVE_NFTW */
+
 #ifdef HAVE_STATX
 statx;int;(int dir_fd, const char *pathname, int flags, unsigned int mask, struct statx *buf);(dir_fd, pathname, flags, mask, buf)
 #endif /* HAVE_STATX */
