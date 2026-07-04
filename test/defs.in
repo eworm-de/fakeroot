@@ -16,9 +16,9 @@ esac
 run_fakeroot ()
 {
   tmp="$tmp"                                    \
-  $PWD/../scripts/fakeroot${tcp}                \
-      -f $PWD/../faked${tcp}                    \
-      -l $PWD/../@LT_OBJDIR@/${libfakeroot}           \
+  $PWD/../scripts/@FAKEROOT_SCRIPT@${tcp}       \
+      -f $PWD/../@FAKED_BIN@${tcp}              \
+      -l $PWD/../@LT_OBJDIR@/${libfakeroot}     \
        "$@"
 }
 

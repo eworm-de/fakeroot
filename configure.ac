@@ -617,6 +617,8 @@ AC_SUBST(LDLIBPATHVAR)
 AC_SUBST(LDPRELOADVAR)
 AC_SUBST(LDPRELOADABS)
 AC_SUBST(LDEXTRAVAR)
+AC_SUBST([FAKEROOT_SCRIPT], [fakeroot])
+AC_SUBST([FAKED_BIN], [faked])
 
 dnl Checks for library functions.
 AC_CHECK_FUNCS(strdup strstr getresuid setresuid getresgid setresgid setfsuid setfsgid fts_read fts_children close_range nftw)
