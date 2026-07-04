@@ -759,6 +759,8 @@ AC_MSG_CHECKING([for macOS/Darwin])
   )
 AM_CONDITIONAL([MACOSX], [test x$macosx = xtrue])
 
+AC_SUBST([LT_OBJDIR], ['.libs'])
+
 AC_CONFIG_FILES([
    Makefile
    scripts/Makefile

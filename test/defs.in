@@ -18,7 +18,7 @@ run_fakeroot ()
   tmp="$tmp"                                    \
   $PWD/../scripts/fakeroot${tcp}                \
       -f $PWD/../faked${tcp}                    \
-      -l $PWD/../.libs/${libfakeroot}           \
+      -l $PWD/../@LT_OBJDIR@/${libfakeroot}           \
        "$@"
 }
 
