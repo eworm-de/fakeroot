@@ -21,3 +21,17 @@ run_fakeroot ()
       -l $PWD/../.libs/${libfakeroot}           \
        "$@"
 }
+
+# macOS apparently strips DYLD_INSERT_LIBRARIES before
+# executing any platform-signed binary, so fakeroot
+# cannot work on them.
+#
+# Unless someone can offer a better check for this, the
+# following function is meant to help skip tests which
+# call such binaries on "Darwin"
+skip_if_darwin ()
+{
+  case "$(uname -s)" in
+    Darwin) exit 77;;
+  esac
+}

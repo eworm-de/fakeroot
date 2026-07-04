@@ -3,6 +3,9 @@
 
 mkdir $tmp
 
+# chown and stat are immune to fakeroot on macOS
+skip_if_darwin
+
 # starting with glibc 2.34, __stat64_time64 is used on 32 bit architectures
 # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1023286
 echo "echo foo > $tmp/bar &&
