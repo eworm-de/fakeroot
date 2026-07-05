@@ -1,6 +1,6 @@
 /*
   Copyright © 1997, 1998, 1999, 2000, 2001  joost witteveen
-  Copyright © 2002-2020  Clint Adams
+  Copyright © 2002-2026  Clint Adams
   Copyright © 2012 Mikhail Gusarov
   Copyright © 2024 Chris Hofstaedtler
 
@@ -41,7 +41,6 @@
 #ifndef NO_WRAP_STAT_SYMBOL
   extern int WRAP_STAT STAT_ARG(int ver, const char *file_name, void *st);
 
-  int r;
   /* glibc exports both stat and __xstat */
   int stat(const char *file_name, void *st) {
      return WRAP_STAT STAT_ARG(_STAT_VER, file_name, st);

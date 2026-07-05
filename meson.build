@@ -410,14 +410,15 @@ foreach field : ['d_off', 'd_type']
 endforeach
 
 # ── time64 hack ───────────────────
-time64_hack = false
-if cpu in ['x86', 'arm', 'mips', 'mipsel', 'ppc', 'ppc64']
-  time64_hack = cc.compiles(
-    '#define __USE_TIME_BITS64 1\n#include <sys/stat.h>\n'
-    + 'struct __stat64_t64 _t;\nint main(void){return 0;}',
-    name: 'time64 hack (struct __stat64_t64)',
-  )
-endif
+time64_hack = cc.compiles(
+  '#include <bits/wordsize.h>\n'
+  + '#if __WORDSIZE != 32\n#error not 32-bit\n#endif\n'
+  + '#define __USE_TIME_BITS64 1\n'
+  + '#include <sys/stat.h>\n'
+  + '#ifndef __stat64_t64\n#error no time64 stat rewriting\n#endif\n'
+  + 'int main(void){return 0;}',
+  name: 'time64 hack',
+)
 if time64_hack
   conf.set('TIME64_HACK', 1)
 endif
@@ -664,7 +665,7 @@ _libfakeroot_link = [libfakeroot_time64, libcommunicate] + libmacosx_libs
 
 libfakeroot = shared_library(
   fakeroot_release_name,
-  ['libfakeroot.c', wrap_headers],
+  ['libfakeroot.c', 'libfakeroot_time64_entry.c', wrap_headers],
   c_args: ['-U_FILE_OFFSET_BITS', '-U_TIME_BITS'],
   include_directories: all_inc,
   implicit_include_directories: false,
