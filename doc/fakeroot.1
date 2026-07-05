@@ -49,8 +49,9 @@ up, or one would have to construct the archives directly, without using the
 archiver.
 
 .B fakeroot
-works by replacing the file manipulation library functions (chmod(2),
-stat(2) etc.) by ones that simulate the effect the real library
+works by replacing the file manipulation library functions
+.RB ( chmod "(2), " stat (2)
+etc.) by ones that simulate the effect the real library
 functions would have had, had the user really been root. These wrapper
 functions are in a shared library
 .B /usr/lib/*/libfakeroot-*.so
@@ -93,7 +94,9 @@ Save the fakeroot environment to save-file on exit. This file can be
 used to restore the environment later using \-i. However, this file will
 leak and fakeroot will behave in odd ways unless you leave the files
 touched inside the fakeroot alone when outside the environment. Still,
-this can be useful. For example, it can be used with rsync(1) to back up
+this can be useful. For example, it can be used with
+.BR rsync (1)
+to back up
 and restore whole directory trees complete with user, group and device
 information without needing to be root. See
 .I /usr/share/doc/fakeroot/README.saving
@@ -174,7 +177,6 @@ privileges, or decrease the system's security.
 .I /usr/lib/*/libfakeroot-*.so
 The shared library containing the wrapper functions.
 .SH ENVIRONMENT
-.B
 .IP FAKEROOTKEY
 The key used to communicate with the fakeroot daemon. Any program
 started with the right
@@ -185,9 +187,7 @@ of a running daemon will automatically connect to that daemon, and
 have the same "fake" view of the file system's permissions/ownerships
 (assuming the daemon and connecting program were started by the same
 user).
-.B
 .IP LD_LIBRARY_PATH
-.B
 .IP LD_PRELOAD
 fakeroot is implemented by wrapping system calls.  This is
 accomplished by setting LD_LIBRARY_PATH=/usr/lib/fakeroot and
@@ -203,14 +203,12 @@ given paths, as in
 .B LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/foo/bar/
 
 .SH LIMITATIONS
-.B
 .IP "Library versions"
 Every command executed within
 .B fakeroot
 needs to be linked to the same version of the C library as
 .B fakeroot
 itself.
-.B
 .IP open()/create()
 fakeroot doesn't wrap open(), create(), etc. So, if user
 .B joost
@@ -293,11 +291,11 @@ Clint Adams
 .TP
 Timo Savola
 .SH MANUAL PAGE
-mostly by J.H.M. Dassen
+mostly by J.H.M.\& Dassen
 .BI < jdassen@debian.org >
 with rather a lot of modsifications and additions by joost and Clint.
-.SH "SEE ALSO"
+.SH SEE ALSO
 .BR debuild (1),
 .BR dpkg\-buildpackage (1),
 .BR faked (1),
-.BR /usr/share/doc/fakeroot/DEBUG
+.B /usr/share/doc/fakeroot/DEBUG
