@@ -1986,8 +1986,8 @@ ssize_t listxattr(const char *path, char *list, size_t size)
 
   r = next_listxattr(path, list, size);
   if (fakeroot_disabled
-      || r >= 0
-      || (errno != EPERM && errno != EOPNOTSUPP))
+      || r > 0
+      || (r < 0 && errno != EPERM && errno != EOPNOTSUPP))
     return r;
   errno = 0;
 
@@ -2012,8 +2012,8 @@ ssize_t llistxattr(const char *path, char *list, size_t size)
 
   r = next_llistxattr(path, list, size);
   if (fakeroot_disabled
-      || r >= 0
-      || (errno != EPERM && errno != EOPNOTSUPP))
+      || r > 0
+      || (r < 0 && errno != EPERM && errno != EOPNOTSUPP))
     return r;
   errno = 0;
 
@@ -2038,8 +2038,8 @@ ssize_t flistxattr(int fd, char *list, size_t size)
 
   r = next_flistxattr(fd, list, size);
   if (fakeroot_disabled
-      || r >= 0
-      || (errno != EPERM && errno != EOPNOTSUPP))
+      || r > 0
+      || (r < 0 && errno != EPERM && errno != EOPNOTSUPP))
     return r;
   errno = 0;
 
