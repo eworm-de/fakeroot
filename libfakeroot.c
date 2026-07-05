@@ -1,7 +1,8 @@
 /*
   Copyright © 1997, 1998, 1999, 2000, 2001  joost witteveen
-  Copyright © 2002-2020  Clint Adams
+  Copyright © 2002-2026  Clint Adams
   Copyright © 2012 Mikhail Gusarov
+  Copyright © 2024 Chris Hofstaedtler
   Copyright © 2026 Janneke Nieuwenhuizen <janneke@gnu.org>
 
     This program is free software: you can redistribute it and/or modify
@@ -64,6 +65,7 @@
 
 #include "config.h"
 #include "communicate.h"
+#include "libfakeroot-internal.h"
 
 #ifdef __APPLE__
 /* The *xattr functions are currently disabled on __APPLE__ since the prototypes
@@ -98,32 +100,39 @@
 #define SEND_GET_XATTR64(a,b,c) send_get_xattr64(a,b)
 #endif
 
-#ifndef _STAT_VER
- #if defined __linux__
-  #if defined (__aarch64__)
-   #define _STAT_VER 0
-  #elif defined (__ia64__)
-   #define _STAT_VER 1
-  #elif defined (__powerpc__) && __WORDSIZE == 64
-   #define _STAT_VER 1
-  #elif defined (__riscv) && __riscv_xlen==64
-   #define _STAT_VER 0
-  #elif defined (__s390x__)
-   #define _STAT_VER 1
-  #elif defined (__x86_64__)
-   #define _STAT_VER 1
-  #else
-   #define _STAT_VER 3
-  #endif
- #elif defined __GNU__
-   #define _STAT_VER 0
- #endif
-#endif
-
 /*
    These INT_* (which stands for internal) macros should always be used when
    the fakeroot library owns the storage of the stat variable.
 */
+
+#if _TIME_BITS == 64 && defined(TIME64_HACK)
+/* if fakeroot itself is compiled with time64, we need to call the time64 variants
+ * of the stat() API family. Otherwise struct stat(64) will be mismatched.
+ */
+#define INT_STRUCT_STAT struct stat64
+
+extern void send_get_stat64_time64(void *st
+#ifdef STUPID_ALPHA_HACK
+                                   , int ver
+#endif
+                                  );
+
+#ifdef STUPID_ALPHA_HACK
+#define SEND_GET_STAT64_TIME64(a,b) send_get_stat64_time64(a,b)
+#else
+#define SEND_GET_STAT64_TIME64(a,b) send_get_stat64_time64(a)
+#endif
+
+#define INT_NEXT_STAT(a,b) NEXT_STAT64_TIME64(_STAT_VER,a,b)
+#define INT_NEXT_LSTAT(a,b) NEXT_LSTAT64_TIME64(_STAT_VER,a,b)
+#define INT_NEXT_FSTAT(a,b) NEXT_FSTAT64_TIME64(_STAT_VER,a,b)
+#define INT_NEXT_FSTATAT(a,b,c,d) NEXT_FSTATAT64_TIME64(_STAT_VER,a,b,c,d)
+#define INT_SEND_STAT(a,b) SEND_STAT64(a,b,_STAT_VER)
+#define INT_SEND_GET_XATTR(a,b) SEND_GET_XATTR64(a,b,_STAT_VER)
+#define INT_SEND_GET_STAT(a,b) SEND_GET_STAT64_TIME64(a,b)
+
+#else
+
 #ifdef STAT64_SUPPORT
 #define INT_STRUCT_STAT struct stat64
 #define INT_NEXT_STAT(a,b) NEXT_STAT64(_STAT_VER,a,b)
@@ -143,6 +152,7 @@
 #define INT_SEND_GET_XATTR(a,b) SEND_GET_XATTR(a,b,_STAT_VER)
 #define INT_SEND_GET_STAT(a,b) SEND_GET_STAT(a,b)
 #endif
+#endif /* !TIME64_HACK */
 
 #include <sys/types.h>
 #include <stdlib.h>
@@ -220,7 +230,6 @@ extern int unsetenv (const char *name);
 #undef __fxstat64
 #undef __lxstat64
 #undef _FILE_OFFSET_BITS
-
 
 #ifndef AT_EMPTY_PATH
 #define AT_EMPTY_PATH 0
@@ -722,6 +731,12 @@ int WRAP_FSTATAT FSTATAT_ARG(int ver,
 
 
   int r;
+#ifdef LIBFAKEROOT_DEBUGGING
+  if (fakeroot_debug) {
+    fprintf(stderr, "fstatat dir_fd %d path %s\n", dir_fd, path);
+  }
+#endif /* LIBFAKEROOT_DEBUGGING */
+
 
   r=NEXT_FSTATAT(ver, dir_fd, path, st, flags);
   if(r)
@@ -799,6 +814,11 @@ int WRAP_FSTATAT64 FSTATAT64_ARG(int ver,
 
 
   int r;
+#ifdef LIBFAKEROOT_DEBUGGING
+  if (fakeroot_debug) {
+    fprintf(stderr, "fstatat64 dir_fd %d path %s\n", dir_fd, path);
+  }
+#endif /* LIBFAKEROOT_DEBUGGING */
 
   r=NEXT_FSTATAT64(ver, dir_fd, path, st, flags);
   if(r)
@@ -903,6 +923,12 @@ int fchown(int fd, uid_t owner, gid_t group){
   INT_STRUCT_STAT st;
   int r;
 
+#ifdef LIBFAKEROOT_DEBUGGING
+  if (fakeroot_debug) {
+    fprintf(stderr, "fchown fd %d owner %d group %d\n", fd, owner, group);
+  }
+#endif /* LIBFAKEROOT_DEBUGGING */
+
   r=INT_NEXT_FSTAT(fd, &st);
   if(r)
     return r;
@@ -926,6 +952,14 @@ int fchown(int fd, uid_t owner, gid_t group){
 #ifdef HAVE_FCHOWNAT
 int fchownat(int dir_fd, const char *path, uid_t owner, gid_t group, int flags) {
   int r;
+
+#ifdef LIBFAKEROOT_DEBUGGING
+  if (fakeroot_debug) {
+    fprintf(stderr, "fchownat dirfd %d path %s owner %d group %d\n", dir_fd, path, owner, group);
+  }
+#endif /* LIBFAKEROOT_DEBUGGING */
+
+
   /* If AT_SYMLINK_NOFOLLOW is set in the fchownat call it should
      be when we stat it. */
   INT_STRUCT_STAT st;
@@ -1097,6 +1131,12 @@ int WRAP_MKNOD MKNOD_ARG(int ver UNUSED,
 			 const char *pathname,
 			 mode_t mode, dev_t XMKNOD_FRTH_ARG dev)
 {
+#ifdef LIBFAKEROOT_DEBUGGING
+  if (fakeroot_debug) {
+    fprintf(stderr, "mknod path %s\n", pathname);
+  }
+#endif /* LIBFAKEROOT_DEBUGGING */
+
   INT_STRUCT_STAT st;
   mode_t old_mask=umask(022);
   int fd,r;
@@ -1139,6 +1179,13 @@ int WRAP_MKNODAT MKNODAT_ARG(int ver UNUSED,
 			     const char *pathname,
 			     mode_t mode, dev_t XMKNODAT_FIFTH_ARG dev)
 {
+#ifdef LIBFAKEROOT_DEBUGGING
+  if (fakeroot_debug) {
+    fprintf(stderr, "mknodat dir_fd %d path %s\n", dir_fd, pathname);
+  }
+#endif /* LIBFAKEROOT_DEBUGGING */
+
+
   INT_STRUCT_STAT st;
   mode_t old_mask=umask(022);
   int fd,r;
@@ -1420,61 +1467,6 @@ int renameat2(int olddir_fd, const char *oldpath,
 #if defined(__GLIBC__)
 #if __GLIBC_PREREQ(2,33)
 /* Glibc 2.33 exports symbols for these functions in the shared lib */
-
-#ifndef NO_WRAP_LSTAT_SYMBOL
-  /* glibc exports both lstat and __xstat */
-  int lstat(const char *file_name, struct stat *statbuf) {
-     return WRAP_LSTAT LSTAT_ARG(_STAT_VER, file_name, statbuf);
-  }
-#endif
-
-#ifndef NO_WRAP_STAT_SYMBOL
-  /* glibc exports both stat and __xstat */
-  int stat(const char *file_name, struct stat *st) {
-     return WRAP_STAT STAT_ARG(_STAT_VER, file_name, st);
-  }
-#endif
-#ifndef NO_WRAP_FSTAT_SYMBOL
-  /* glibc exports both fstat and __fxstat */
-  int fstat(int fd, struct stat *st) {
-     return WRAP_FSTAT FSTAT_ARG(_STAT_VER, fd, st);
-  }
-#endif
-
-  #if defined(HAVE_FSTATAT) && !defined(NO_WRAP_FSTATAT_SYMBOL)
-    /* glibc exports both fstatat and __fxstatat */
-    int fstatat(int dir_fd, const char *path, struct stat *st, int flags) {
-       return WRAP_FSTATAT FSTATAT_ARG(_STAT_VER, dir_fd, path, st, flags);
-    }
-  #endif
-
-  #ifdef STAT64_SUPPORT
-    #ifndef NO_WRAP_LSTAT64_SYMBOL
-    /* glibc exports both lstat64 and __xstat64 */
-    int lstat64(const char *file_name, struct stat64 *st) {
-       return WRAP_LSTAT64 LSTAT64_ARG(_STAT_VER, file_name, st);
-    }
-    #endif
-    #ifndef NO_WRAP_STAT64_SYMBOL
-    /* glibc exports both stat64 and __xstat64 */
-    int stat64(const char *file_name, struct stat64 *st) {
-       return WRAP_STAT64 STAT64_ARG(_STAT_VER, file_name, st);
-    }
-    #endif
-    #ifndef NO_WRAP_FSTAT64_SYMBOL
-    /* glibc exports both fstat64 and __fxstat64 */
-    int fstat64(int fd, struct stat64 *st) {
-       return WRAP_FSTAT64 FSTAT64_ARG(_STAT_VER, fd, st);
-    }
-    #endif
-
-    #if defined(HAVE_FSTATAT) && !defined(NO_WRAP_FSTATAT64_SYMBOL)
-    /* glibc exports both fstatat64 and __fxstatat64 */
-      int fstatat64(int dir_fd, const char *path, struct stat64 *st, int flags) {
-	 return WRAP_FSTATAT64 FSTATAT64_ARG(_STAT_VER, dir_fd, path, st, flags);
-      }
-    #endif
-  #endif
 
   #ifndef NO_WRAP_MKNOD_SYMBOL
   /* glibc exports both mknod and __xmknod */
@@ -2740,7 +2732,7 @@ int statx (int dirfd, const char *path, int flags, unsigned int mask, struct sta
 
 #ifdef LIBFAKEROOT_DEBUGGING
   if (fakeroot_debug) {
-    fprintf(stderr, "statx fd %d\n", dirfd);
+    fprintf(stderr, "statx fd %d path %s\n", dirfd, path);
   }
 #endif /* LIBFAKEROOT_DEBUGGING */
   r=INT_NEXT_FSTATAT(dirfd, path, &st, flags);

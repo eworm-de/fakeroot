@@ -245,10 +245,23 @@ int WRAP_FSTATAT64_TIME64 FSTATAT64_TIME64_ARG(int ver,
 
   int r;
 
+#ifdef LIBFAKEROOT_DEBUGGING
+  if (fakeroot_debug) {
+    fprintf(stderr, "\nfstatat64[time64] dir_fd %d path %s\n", dir_fd, path);
+  }
+#endif /* LIBFAKEROOT_DEBUGGING */
+
   r=NEXT_FSTATAT64_TIME64(ver, dir_fd, path, st, flags);
   if(r)
     return -1;
   SEND_GET_STAT64_TIME64(st,ver);
+
+#ifdef LIBFAKEROOT_DEBUGGING
+  if (fakeroot_debug) {
+    fprintf(stderr, "fstatat64[time64] dir_fd %d path %s returning uid %d\n", dir_fd, path, st->st_uid);
+  }
+#endif /* LIBFAKEROOT_DEBUGGING */
+
   return 0;
 }
 
