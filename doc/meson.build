@@ -1,7 +1,17 @@
 # doc/meson.build — man page installation
 
-# Install the English man pages directly from source.
-install_man(['faked.1', 'fakeroot.1'])
+# Install English man pages using transformed program names so
+# -Dprogram_prefix/-Dprogram_suffix apply consistently.
+_manpages_source = ['faked.1', 'fakeroot.1']
+_manpages_transformed = [
+  build_vars['faked_transformed'] + '.1',
+  build_vars['fakeroot_transformed'] + '.1',
+]
+install_data(
+  _manpages_source,
+  rename : _manpages_transformed,
+  install_dir : get_option('mandir') / 'man1',
+)
 
 # =========================================================================
 # Translated man pages via po4a-translate
@@ -15,5 +25,5 @@ if po4a.found()
     subdir(_po4a_lang)
   endforeach
 else
-  warning('po4a not found; translated man pages will not be generated')
+  warning('po4a not found; installing English man pages only')
 endif

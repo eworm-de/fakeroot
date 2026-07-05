@@ -761,6 +761,9 @@ AC_MSG_CHECKING([for macOS/Darwin])
   )
 AM_CONDITIONAL([MACOSX], [test x$macosx = xtrue])
 
+AC_PATH_PROG([PO4A], [po4a], [:])
+AM_CONDITIONAL([HAVE_PO4A], [test "x$PO4A" != "x:"])
+
 AC_SUBST([LT_OBJDIR], ['.libs'])
 
 AC_CONFIG_FILES([

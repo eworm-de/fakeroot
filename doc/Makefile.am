@@ -1,27 +1,27 @@
 AUTOMAKE_OPTIONS=foreign
+if HAVE_PO4A
 SUBDIRS = de es fr nl pt ro sv
+endif
 
 man_MANS = faked.1 fakeroot.1
 
 #another automake bug workaround
 EXTRA_DIST = $(man_MANS) README.saving
 
-dist-hook:
-	cp -r $(srcdir)/po4a $(distdir)
-	rm -rf `find $(distdir) -name .arch-ids`
-	cd $(distdir) && po4a -k 0 --rm-backups --variable "srcdir=$(realpath $(distdir))/" po4a/po4a.cfg
+PO4A_STAMP = po4a-translated.stamp
+PO4A_CFG = $(srcdir)/po4a/po4a.cfg
+PO4A_INPUTS = \
+	$(PO4A_CFG) \
+	$(srcdir)/po4a/po/*.po \
+	$(srcdir)/po4a/addendum.1.* \
+	$(srcdir)/faked.1 \
+	$(srcdir)/fakeroot.1
 
-#all-recursive: po4a
+if HAVE_PO4A
+BUILT_SOURCES = $(PO4A_STAMP)
+CLEANFILES = $(PO4A_STAMP)
 
-#po4a:
-#	@$(NORMAL_INSTALL)
-#	po4a -k 0 --variable "srcdir=$(srcdir)/" $(srcdir)/po4a/po4a.cfg
-#
-#clean-recursive: po4a-clean
-#
-#po4a-clean:
-#	@$(NORMAL_INSTALL)
-#	po4a -k 0 --variable "srcdir=$(srcdir)/" \
-#	   --rm-translations $(srcdir)/po4a/po4a.cfg
-#
-#.PHONY: po4a po4a-clean
+$(PO4A_STAMP): $(PO4A_INPUTS)
+	$(AM_V_GEN)$(PO4A) -k 0 --no-update --variable "srcdir=$(realpath $(srcdir))/" $(PO4A_CFG)
+	$(AM_V_at)touch $@
+endif

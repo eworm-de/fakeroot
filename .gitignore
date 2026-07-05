@@ -23,6 +23,7 @@ doc/nl/faked.1
 doc/nl/fakeroot.1
 doc/sv/faked.1
 doc/sv/fakeroot.1
+/doc/po4a-translated.stamp
 faked
 fakerootconfig.h
 install-sh
