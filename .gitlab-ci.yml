@@ -1,5 +1,7 @@
+---
 stages:
   - test
+  - package
 
 default:
   image: debian:unstable-slim
@@ -10,8 +12,15 @@ default:
       libacl1-dev libcap-dev libcap2-bin po4a sharutils attr
     - rm -rf /var/lib/apt/lists/*
 
+.upstream_rules:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH !~ /^debian\/.+$/
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
 autotools_sysv:
   stage: test
+  rules:
+    - !reference [.upstream_rules, rules]
   script:
     - ./bootstrap
     - mkdir build-autotools-sysv
@@ -22,6 +31,8 @@ autotools_sysv:
 
 autotools_tcp:
   stage: test
+  rules:
+    - !reference [.upstream_rules, rules]
   script:
     - ./bootstrap
     - mkdir build-autotools-tcp
@@ -32,6 +43,8 @@ autotools_tcp:
 
 meson_sysv:
   stage: test
+  rules:
+    - !reference [.upstream_rules, rules]
   script:
     - meson setup -D ipc=sysv build-meson-sysv
     - meson compile -C build-meson-sysv
@@ -39,6 +52,8 @@ meson_sysv:
 
 meson_tcp:
   stage: test
+  rules:
+    - !reference [.upstream_rules, rules]
   script:
     - meson setup -D ipc=tcp build-meson-tcp
     - meson compile -C build-meson-tcp
@@ -46,12 +61,30 @@ meson_tcp:
 
 meson_muon_sysv:
   stage: test
+  rules:
+    - !reference [.upstream_rules, rules]
   script:
     - muon-meson setup -D ipc=sysv build-meson-muon-sysv
     - cd build-meson-muon-sysv && muon-meson test
 
 meson_muon_tcp:
   stage: test
+  rules:
+    - !reference [.upstream_rules, rules]
   script:
     - muon-meson setup -D ipc=tcp build-meson-muon-tcp
     - cd build-meson-muon-tcp && muon-meson test
+
+debian_salsa_ci:
+  stage: package
+  variables:
+    FF_USE_FASTZIP: "true"
+  trigger:
+    include: debian/salsa-ci.yml
+    strategy: depend
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "debian/latest"
+      when: always
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_BRANCH == "debian/latest"
+      when: manual
+    - when: never
