@@ -1,6 +1,6 @@
-fakeroot (2.1.3-1) UNRELEASED; urgency=medium
+fakeroot (2.1.3-1) unstable; urgency=medium
 
-  * Update to new upstream version 2.1.3.
+  * New upstream version.
 
  -- Clint Adams <clint@debian.org>  Mon, 06 Jul 2026 17:13:28 -0400
 
