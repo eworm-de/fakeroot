@@ -11,15 +11,15 @@ endif
 LIB_DIR	 = usr/lib/$(DEB_HOST_MULTIARCH)
 
 %:
-	dh $@
+	dh $@ --buildsystem=meson
 
 override_dh_auto_configure:
-	meson setup --prefix=/usr --libdir=/$(LIB_DIR)/libfakeroot -D ipc=sysv -D program_suffix=-sysv build-sysv
-	meson setup --prefix=/usr --libdir=/$(LIB_DIR)/libfakeroot -D ipc=tcp -D program_suffix=-tcp build-tcp
+	dh_auto_configure --buildsystem=meson --builddirectory=build-sysv -- --libdir=/$(LIB_DIR)/libfakeroot -D ipc=sysv -D program_suffix=-sysv
+	dh_auto_configure --buildsystem=meson --builddirectory=build-tcp -- --libdir=/$(LIB_DIR)/libfakeroot -D ipc=tcp -D program_suffix=-tcp
 
 override_dh_auto_build:
-	meson compile -C build-sysv
-	meson compile -C build-tcp
+	dh_auto_build --buildsystem=meson --builddirectory=build-sysv
+	dh_auto_build --buildsystem=meson --builddirectory=build-tcp
 ifneq ($(DEB_HOST_GNU_SYSTEM),gnu)
 	sed 's/@FAKEROOT_SYSV_ALTPRIO@/50/;s/@FAKEROOT_TCP_ALTPRIO@/30/;' \
 		debian/fakeroot.postinst.in > debian/fakeroot.postinst
@@ -34,14 +34,15 @@ override_dh_auto_test:
 ifeq ($(DEB_BUILD_GNU_TYPE),$(DEB_HOST_GNU_TYPE))
 ifeq (,$(findstring nocheck,$(DEB_BUILD_OPTIONS)))
 ifeq (,$(findstring hurd, $(DEB_HOST_ARCH_OS)))
-	meson test -C build-sysv
+	dh_auto_test --buildsystem=meson --builddirectory=build-sysv
 endif
-	meson test -C build-tcp
+	dh_auto_test --buildsystem=meson --builddirectory=build-tcp
 endif
 endif
 
 override_dh_auto_install:
 	DESTDIR="$(CURDIR)/debian/tmp" meson install -C build-tcp
+	ls -l debian/tmp/$(LIB_DIR)/libfakeroot
 	$(RM) debian/tmp/$(LIB_DIR)/libfakeroot/libfakeroot-tcp.so
 	mv debian/tmp/$(LIB_DIR)/libfakeroot/libfakeroot-tcp-0.so debian/tmp/$(LIB_DIR)/libfakeroot/libfakeroot-tcp.so
 	DESTDIR="$(CURDIR)/debian/tmp" meson install -C build-sysv
@@ -51,6 +52,6 @@ override_dh_auto_install:
 	echo /$(LIB_DIR)/libfakeroot > debian/tmp/etc/ld.so.conf.d/fakeroot-$(DEB_HOST_MULTIARCH).conf
 
 override_dh_auto_clean:
-	$(RM) -rf obj-sysv obj-tcp wrapdef.h wrapstruct.h
+	$(RM) -rf obj-sysv obj-tcp build-sysv build-tcp wrapdef.h wrapstruct.h
 	$(RM) debian/fakeroot.postinst
 	$(RM) debian/libfakeroot.links
