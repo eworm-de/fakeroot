@@ -409,20 +409,6 @@ foreach field : ['d_off', 'd_type']
   endif
 endforeach
 
-# ── time64 hack ───────────────────
-time64_hack = cc.compiles(
-  '#include <bits/wordsize.h>\n'
-  + '#if __WORDSIZE != 32\n#error not 32-bit\n#endif\n'
-  + '#define __USE_TIME_BITS64 1\n'
-  + '#include <sys/stat.h>\n'
-  + '#ifndef __stat64_t64\n#error no time64 stat rewriting\n#endif\n'
-  + 'int main(void){return 0;}',
-  name: 'time64 hack',
-)
-if time64_hack
-  conf.set('TIME64_HACK', 1)
-endif
-
 # ── Alpha stat-struct conversion hackery ─────────────────────────────────
 if cpu == 'alpha' and os == 'linux'
   if cc.compiles(
@@ -527,42 +513,46 @@ foreach search : stat_searches
   endif
 endforeach
 
-# ── time64 stat wrapper variants ──────────────────────────────────────────
-if time64_hack
-  foreach search : ['stat64_time64', 'fstat64_time64', 'lstat64_time64', 'fstatat64_time64']
-    _pf2 = search.to_upper()
-    _found2 = ''
-    foreach cand : ['__' + search, search]
-      _ac_check_funcs_probe = (
-        '#ifdef ' + cand + '\n'
-        + '# undef ' + cand + '\n'
-        + '#endif\n'
-        + 'char ' + cand + '();\n'
-        + 'int main(void){ return ' + cand + '(); }\n'
-      )
-      if _found2 == '' and cc.links(_ac_check_funcs_probe, name: 'ac_check_funcs ' + cand)
-        _found2 = cand
-      endif
-    endforeach
-
-    if _found2 != ''
-      conf.set('WRAP_' + _pf2,              _found2)
-      conf.set('WRAP_' + _pf2 + '_RAW',    _found2)
-      conf.set_quoted('WRAP_' + _pf2 + '_QUOTE', _found2)
-      conf.set('TMP_'  + _pf2,             'tmp_' + _found2)
-      conf.set('NEXT_' + _pf2 + '_NOARG',  'next_' + _found2)
-
-      _def_end2 = search.endswith('statat64_time64') ? ',d,e' : ''
-      fakerootconfig_content += (
-        '#define NEXT_' + _pf2 + '(a,b,c' + _def_end2 + ')'
-        + ' next_' + _found2 + '(b,c' + _def_end2 + ')\n'
-      )
-      fakerootconfig_content += (
-        '#define ' + _pf2 + '_ARG(a,b,c' + _def_end2 + ')'
-        + ' (b,c' + _def_end2 + ')\n'
-      )
+# ── time64 hack ───────────────────
+time64_hack = false
+foreach search : ['stat64_time64', 'fstat64_time64', 'lstat64_time64', 'fstatat64_time64']
+  _pf2 = search.to_upper()
+  _found2 = ''
+  foreach cand : ['__' + search, search]
+    _ac_check_funcs_probe = (
+      '#ifdef ' + cand + '\n'
+      + '# undef ' + cand + '\n'
+      + '#endif\n'
+      + 'char ' + cand + '();\n'
+      + 'int main(void){ return ' + cand + '(); }\n'
+    )
+    if _found2 == '' and cc.links(_ac_check_funcs_probe, name: 'ac_check_funcs ' + cand)
+      _found2 = cand
     endif
   endforeach
+
+  if _found2 != ''
+    time64_hack = true
+    conf.set('WRAP_' + _pf2,              _found2)
+    conf.set('WRAP_' + _pf2 + '_RAW',    _found2)
+    conf.set_quoted('WRAP_' + _pf2 + '_QUOTE', _found2)
+    conf.set('TMP_'  + _pf2,             'tmp_' + _found2)
+    conf.set('NEXT_' + _pf2 + '_NOARG',  'next_' + _found2)
+
+    _def_end2 = search.endswith('statat64_time64') ? ',d,e' : ''
+    fakerootconfig_content += (
+      '#define NEXT_' + _pf2 + '(a,b,c' + _def_end2 + ')'
+      + ' next_' + _found2 + '(b,c' + _def_end2 + ')\n'
+    )
+    fakerootconfig_content += (
+      '#define ' + _pf2 + '_ARG(a,b,c' + _def_end2 + ')'
+      + ' (b,c' + _def_end2 + ')\n'
+    )
+  endif
+endforeach
+
+if time64_hack
+  conf.set('TIME64_HACK', 1)
 endif
 
 # =========================================================================
