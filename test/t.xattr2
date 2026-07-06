@@ -11,6 +11,11 @@ res=$?
 test "$res" -le 1 || exit 77
 
 mkdir $tmp
+
+# Skip the test if we can't setfattr outside of fakeroot
+touch $tmp/realtest
+setfattr --name=user.test --value=test $tmp/realtest || exit 77
+
 touch $tmp/foo
 cat > $tmp/sh <<EOF
 setfattr --name=user.test --value=test $tmp/foo
