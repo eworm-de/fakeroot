@@ -3,7 +3,32 @@ include:
   - https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/salsa-ci.yml
   - https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/pipeline-jobs.yml
 
-# prevent the executable bits being set for debian/fakeroot.docs
-# https://salsa.debian.org/salsa-ci-team/pipeline/-/issues/177
+.git-debrebase-prepare: &git-debrebase-prepare
+  # install the tools we'll need
+  - apt-get update
+  - apt-get --yes install git-debrebase git-debpush
+  # git-debrebase needs git user setup
+  - git config user.email "salsa-ci@invalid.invalid"
+  - git config user.name "salsa-ci"
+  # run git-debrebase make-patches
+  # https://salsa.debian.org/salsa-ci-team/pipeline/-/issues/371
+  - git-debrebase --force
+  - git-debrebase --noop-ok make-patches
+  # make an orig tarball using the upstream tag, not a gbp upstream/ tag
+  # https://salsa.debian.org/salsa-ci-team/pipeline/-/issues/541
+  - git-deborig
+
+.build-definition: &build-definition
+  extends: .build-definition-common
+  before_script: *git-debrebase-prepare
+
+build source:
+  extends: .build-source-only
+  before_script: *git-debrebase-prepare
+
 variables:
+  # prevent the executable bits being set for debian/fakeroot.docs
+  # https://salsa.debian.org/salsa-ci-team/pipeline/-/issues/177
   FF_USE_FASTZIP: "true"
+  # disable shallow cloning of git repository. This is needed for git-debrebase
+  GIT_DEPTH: 0
