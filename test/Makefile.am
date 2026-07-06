@@ -10,6 +10,7 @@ TESTS =						\
   t.mknod					\
   t.no_ld_preload				\
   t.no_ld_preload_link				\
+  t.no_ld_preload_typeswitch			\
   t.option					\
   t.perlstat					\
   t.tar						\
