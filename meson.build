@@ -1,7 +1,7 @@
 project(
   'fakeroot',
   'c',
-  version: '2.1',
+  version: '2.1.1',
   license: 'GPL-3.0-or-later',
   meson_version: '>= 0.61.0',
   default_options: ['warning_level=1'],
