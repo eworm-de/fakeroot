@@ -797,6 +797,50 @@ void send_stat64(const struct stat64 *st,
 }
 #endif /* STAT64_SUPPORT */
 
+void send_get_unlink(const struct stat *st
+#ifdef STUPID_ALPHA_HACK
+		     , int ver
+#endif
+		     ){
+  struct fake_msg buf;
+
+#ifndef FAKEROOT_FAKENET
+  if(init_get_msg()!=-1)
+#endif /* ! FAKEROOT_FAKENET */
+  {
+#ifndef STUPID_ALPHA_HACK
+    cpyfakemstat(&buf,st);
+#else
+    cpyfakemstat(&buf,st,ver);
+#endif
+    buf.id=unlink_func;
+    send_get_fakem(&buf);
+  }
+}
+
+#ifdef STAT64_SUPPORT
+void send_get_unlink64(const struct stat64 *st
+#ifdef STUPID_ALPHA_HACK
+		       , int ver
+#endif
+		       ){
+  struct fake_msg buf;
+
+#ifndef FAKEROOT_FAKENET
+  if(init_get_msg()!=-1)
+#endif /* ! FAKEROOT_FAKENET */
+  {
+#ifndef STUPID_ALPHA_HACK
+    cpyfakemstat64(&buf,st);
+#else
+    cpyfakemstat64(&buf,st,ver);
+#endif
+    buf.id=unlink_func;
+    send_get_fakem(&buf);
+  }
+}
+#endif /* STAT64_SUPPORT */
+
 void send_get_stat(struct stat *st
 #ifdef STUPID_ALPHA_HACK
 		, int ver
