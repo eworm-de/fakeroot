@@ -664,7 +664,7 @@ libfakeroot = shared_library(
   c_args: _libfakeroot_c_args,
   include_directories: all_inc,
   implicit_include_directories: false,
-  link_with: _libfakeroot_link,
+  link_whole: _libfakeroot_link,
   dependencies: [libdl, libpthread, libsocket] + libacl,
   install: true,
   install_dir: get_option('libdir'),
