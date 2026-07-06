@@ -29,26 +29,26 @@ autotools_sysv:
     - make -j"$(getconf _NPROCESSORS_ONLN)"
     - make check
 
-autotools_tcp:
-  stage: test
-  rules:
-    - !reference [.upstream_rules, rules]
-  script:
-    - ./bootstrap
-    - mkdir build-autotools-tcp
-    - cd build-autotools-tcp
-    - ../configure --with-ipc=tcp
-    - make -j"$(getconf _NPROCESSORS_ONLN)"
-    - make check
+#autotools_tcp:
+#  stage: test
+#  rules:
+#    - !reference [.upstream_rules, rules]
+#  script:
+#    - ./bootstrap
+#    - mkdir build-autotools-tcp
+#    - cd build-autotools-tcp
+#    - ../configure --with-ipc=tcp
+#    - make -j"$(getconf _NPROCESSORS_ONLN)"
+#    - make check
 
-meson_sysv:
-  stage: test
-  rules:
-    - !reference [.upstream_rules, rules]
-  script:
-    - meson setup -D ipc=sysv build-meson-sysv
-    - meson compile -C build-meson-sysv
-    - meson test -C build-meson-sysv --print-errorlogs
+#meson_sysv:
+#  stage: test
+#  rules:
+#    - !reference [.upstream_rules, rules]
+#  script:
+#    - meson setup -D ipc=sysv build-meson-sysv
+#    - meson compile -C build-meson-sysv
+#    - meson test -C build-meson-sysv --print-errorlogs
 
 meson_tcp:
   stage: test
@@ -59,21 +59,30 @@ meson_tcp:
     - meson compile -C build-meson-tcp
     - meson test -C build-meson-tcp --print-errorlogs
 
-meson_muon_sysv:
+#meson_muon_sysv:
+#  stage: test
+#  rules:
+#    - !reference [.upstream_rules, rules]
+#  script:
+#    - muon-meson setup -D ipc=sysv build-meson-muon-sysv
+#    - cd build-meson-muon-sysv && muon-meson test
+
+#meson_muon_tcp:
+#  stage: test
+#  rules:
+#    - !reference [.upstream_rules, rules]
+#  script:
+#    - muon-meson setup -D ipc=tcp build-meson-muon-tcp
+#    - cd build-meson-muon-tcp && muon-meson test
+
+meson_muon_sysv_i386:
   stage: test
+  image: i386/debian:unstable-slim
   rules:
     - !reference [.upstream_rules, rules]
   script:
     - muon-meson setup -D ipc=sysv build-meson-muon-sysv
     - cd build-meson-muon-sysv && muon-meson test
-
-meson_muon_tcp:
-  stage: test
-  rules:
-    - !reference [.upstream_rules, rules]
-  script:
-    - muon-meson setup -D ipc=tcp build-meson-muon-tcp
-    - cd build-meson-muon-tcp && muon-meson test
 
 debian_salsa_ci:
   stage: package

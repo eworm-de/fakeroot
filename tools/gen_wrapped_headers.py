@@ -60,20 +60,23 @@ def process_linux(lines, outdir):
                 f.write(line + "\n")
             continue
 
-        # Data lines: must have at least 3 semicolon-separated fields
+        # Data lines: wrapawk only accepts records with at least 4
+        # semicolon-separated fields (name;ret;argtype;argname;...)
         fields = line.split(";")
-        if len(fields) < 3:
+        if len(fields) < 4:
             continue
 
         name = fields[0].strip()
         ret = fields[1].strip()
         argtype = fields[2].strip()
-        argname = fields[3].strip() if len(fields) > 3 else ""
+        argname = fields[3].strip()
         macro = fields[4].strip() if len(fields) > 4 else ""
         openat_extra = fields[5].strip() if len(fields) > 5 else ""
 
         # Skip empty names and commented-out entries (e.g. /*opendir;DIR *;...;...*/)
         if not name or name.startswith('/'):
+            continue
+        if not argname:
             continue
 
         if openat_extra:
