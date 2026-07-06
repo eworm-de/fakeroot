@@ -1,3 +1,10 @@
+fakeroot (2.1-2) unstable; urgency=medium
+
+  * Patch t.xattr2 test to skip if setfattr doesn't work outside
+    of fakeroot.
+
+ -- Clint Adams <clint@debian.org>  Sun, 05 Jul 2026 23:01:09 -0400
+
 fakeroot (2.1-1) unstable; urgency=medium
 
   * New upstream version.
