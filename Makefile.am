@@ -11,7 +11,7 @@ libfakeroot_time64_la_SOURCES = libfakeroot_time64.c
 libfakeroot_time64_la_CPPFLAGS = -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64
 
 lib_LTLIBRARIES=libfakeroot.la
-libfakeroot_la_SOURCES=libfakeroot.c statconv/glibc/linux/alpha/stats.h wrapdef.h  wrapstruct.h communicate.h
+libfakeroot_la_SOURCES=libfakeroot.c libfakeroot_time64_entry.c statconv/glibc/linux/alpha/stats.h wrapdef.h  wrapstruct.h communicate.h
 libfakeroot_la_LDFLAGS=-release 0
 if MACOSX
 libfakeroot_la_DEPENDENCIES=wrapdef.h wrapstruct.h libfakeroot_time64.la libcommunicate.la libmacosx.la $(LTLIBOBJS)
@@ -56,7 +56,7 @@ wrapped.h: wrapawk wrapfunc.inp
 endif !MACOSX
 wrapdef.h wrapstruct.h wraptmpf.h: wrapped.h
 
-libfakeroot.lo:libfakeroot.c wrapdef.h wrapstruct.h wraptmpf.h
+libfakeroot.lo:libfakeroot.c libfakeroot_time64_entry.c wrapdef.h wrapstruct.h wraptmpf.h
 
 libfakeroot_time64.c: wrapped.h
 

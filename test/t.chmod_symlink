@@ -1,6 +1,8 @@
 #!/bin/sh
 . ./defs || exit 1
 
+skip_if_darwin
+
 mkdir $tmp
 
 echo "touch $tmp/x; ln -s $tmp/x $tmp/y; chmod 644 $tmp/x; chmod -h 444 $tmp/y; stat -c '%n:%a' $tmp/x $tmp/y" >$tmp/sh

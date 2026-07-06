@@ -1,6 +1,9 @@
 #!/bin/sh
 . ./defs || exit 1
 
+# system binaries are immune to fakeroot on macOS
+skip_if_darwin
+
 # Skip the test if we can't find getcap
 PATH=$PATH:/usr/local/sbin:/usr/sbin:/sbin
 getcap 2>/dev/null

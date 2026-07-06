@@ -1,5 +1,5 @@
 dnl Process this file with autoconf to produce a configure script.
-AC_INIT([fakeroot],[2.0],[clint@debian.org],[fakeroot])
+AC_INIT([fakeroot],[2.1],[clint@debian.org],[fakeroot])
 AC_PREREQ([2.71])
 AC_CONFIG_MACRO_DIR([build-aux])
 LT_PREREQ(2.1a)
@@ -617,6 +617,8 @@ AC_SUBST(LDLIBPATHVAR)
 AC_SUBST(LDPRELOADVAR)
 AC_SUBST(LDPRELOADABS)
 AC_SUBST(LDEXTRAVAR)
+AC_SUBST([FAKEROOT_SCRIPT], [fakeroot])
+AC_SUBST([FAKED_BIN], [faked])
 
 dnl Checks for library functions.
 AC_CHECK_FUNCS(strdup strstr getresuid setresuid getresgid setresgid setfsuid setfsgid fts_read fts_children close_range nftw)
@@ -758,6 +760,11 @@ AC_MSG_CHECKING([for macOS/Darwin])
      macosx=false]
   )
 AM_CONDITIONAL([MACOSX], [test x$macosx = xtrue])
+
+AC_PATH_PROG([PO4A], [po4a], [:])
+AM_CONDITIONAL([HAVE_PO4A], [test "x$PO4A" != "x:"])
+
+AC_SUBST([LT_OBJDIR], ['.libs'])
 
 AC_CONFIG_FILES([
    Makefile
