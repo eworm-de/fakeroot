@@ -181,6 +181,28 @@ void send_get_stat64_time64(struct stat64 *st
   }
 }
 
+void send_get_unlink64_time64(const struct stat64 *st
+#ifdef STUPID_ALPHA_HACK
+                              , int ver
+#endif
+                             )
+{
+  struct fake_msg buf;
+
+#ifndef FAKEROOT_FAKENET
+  if(init_get_msg()!=-1)
+#endif /* ! FAKEROOT_FAKENET */
+  {
+#ifndef STUPID_ALPHA_HACK
+    cpyfakemstat64_time64(&buf,st);
+#else
+    cpyfakemstat64_time64(&buf,st,ver);
+#endif
+    buf.id=unlink_func;
+    send_get_fakem(&buf);
+  }
+}
+
 int WRAP_LSTAT64_TIME64 LSTAT64_TIME64_ARG(int ver,
 		       const char *file_name,
 		       struct stat64 *statbuf){

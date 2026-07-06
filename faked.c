@@ -875,6 +875,7 @@ void process_unlink(struct fake_msg *buf){
     if (data_find(&buf->st, buf->remote) != data_end()) {
       fprintf(stderr,"FAKEROOT************************************************* cannot remove stat (a \"cannot happen\")\n");
     }
+    faked_send_fakem(buf);
   }
 }
 

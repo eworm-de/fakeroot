@@ -89,6 +89,8 @@
 #define SEND_STAT64(a,b,c) send_stat64(a,b,c)
 #define SEND_GET_STAT(a,b) send_get_stat(a,b)
 #define SEND_GET_STAT64(a,b) send_get_stat64(a,b)
+#define SEND_GET_UNLINK(a,b) send_get_unlink(a,b)
+#define SEND_GET_UNLINK64(a,b) send_get_unlink64(a,b)
 #define SEND_GET_XATTR(a,b,c) send_get_xattr(a,b,c)
 #define SEND_GET_XATTR64(a,b,c) send_get_xattr64(a,b,c)
 #else
@@ -96,6 +98,8 @@
 #define SEND_STAT64(a,b,c) send_stat64(a,b)
 #define SEND_GET_STAT(a,b) send_get_stat(a)
 #define SEND_GET_STAT64(a,b) send_get_stat64(a)
+#define SEND_GET_UNLINK(a,b) send_get_unlink(a)
+#define SEND_GET_UNLINK64(a,b) send_get_unlink64(a)
 #define SEND_GET_XATTR(a,b,c) send_get_xattr(a,b)
 #define SEND_GET_XATTR64(a,b,c) send_get_xattr64(a,b)
 #endif
@@ -117,10 +121,18 @@ extern void send_get_stat64_time64(void *st
 #endif
                                   );
 
+extern void send_get_unlink64_time64(const struct stat64 *st
+#ifdef STUPID_ALPHA_HACK
+                                     , int ver
+#endif
+                                    );
+
 #ifdef STUPID_ALPHA_HACK
 #define SEND_GET_STAT64_TIME64(a,b) send_get_stat64_time64(a,b)
+#define SEND_GET_UNLINK64_TIME64(a,b) send_get_unlink64_time64(a,b)
 #else
 #define SEND_GET_STAT64_TIME64(a,b) send_get_stat64_time64(a)
+#define SEND_GET_UNLINK64_TIME64(a,b) send_get_unlink64_time64(a)
 #endif
 
 #define INT_NEXT_STAT(a,b) NEXT_STAT64_TIME64(_STAT_VER,a,b)
@@ -130,6 +142,7 @@ extern void send_get_stat64_time64(void *st
 #define INT_SEND_STAT(a,b) SEND_STAT64(a,b,_STAT_VER)
 #define INT_SEND_GET_XATTR(a,b) SEND_GET_XATTR64(a,b,_STAT_VER)
 #define INT_SEND_GET_STAT(a,b) SEND_GET_STAT64_TIME64(a,b)
+#define INT_SEND_GET_UNLINK(a) SEND_GET_UNLINK64_TIME64(a,_STAT_VER)
 
 #else
 
@@ -142,6 +155,7 @@ extern void send_get_stat64_time64(void *st
 #define INT_SEND_STAT(a,b) SEND_STAT64(a,b,_STAT_VER)
 #define INT_SEND_GET_XATTR(a,b) SEND_GET_XATTR64(a,b,_STAT_VER)
 #define INT_SEND_GET_STAT(a,b) SEND_GET_STAT64(a,b)
+#define INT_SEND_GET_UNLINK(a) SEND_GET_UNLINK64(a,_STAT_VER)
 #else
 #define INT_STRUCT_STAT struct stat
 #define INT_NEXT_STAT(a,b) NEXT_STAT(_STAT_VER,a,b)
@@ -151,6 +165,7 @@ extern void send_get_stat64_time64(void *st
 #define INT_SEND_STAT(a,b) SEND_STAT(a,b,_STAT_VER)
 #define INT_SEND_GET_XATTR(a,b) SEND_GET_XATTR(a,b,_STAT_VER)
 #define INT_SEND_GET_STAT(a,b) SEND_GET_STAT(a,b)
+#define INT_SEND_GET_UNLINK(a) SEND_GET_UNLINK(a,_STAT_VER)
 #endif
 #endif /* !TIME64_HACK */
 
@@ -1319,7 +1334,10 @@ int unlink(const char *pathname){
   if(r)
     return -1;
 
-  INT_SEND_STAT(&st, unlink_func);
+  if(st.st_nlink==1)
+    INT_SEND_GET_UNLINK(&st);
+  else
+    INT_SEND_STAT(&st, unlink_func);
 
   return 0;
 }
@@ -1338,7 +1356,11 @@ int unlinkat(int dir_fd, const char *pathname, int flags){
   if(r)
     return -1;
 
-  INT_SEND_STAT(&st, unlink_func);
+  if((flags & AT_REMOVEDIR) ? (S_ISDIR(st.st_mode) && st.st_nlink==2)
+                             : (st.st_nlink==1))
+    INT_SEND_GET_UNLINK(&st);
+  else
+    INT_SEND_STAT(&st, unlink_func);
 
   return 0;
 }
@@ -1360,7 +1382,10 @@ int rmdir(const char *pathname){
   if(r)
     return -1;
 
-  INT_SEND_STAT(&st,unlink_func);
+  if(S_ISDIR(st.st_mode) && st.st_nlink==2)
+    INT_SEND_GET_UNLINK(&st);
+  else
+    INT_SEND_STAT(&st,unlink_func);
 
   return 0;
 }
@@ -1379,7 +1404,10 @@ int remove(const char *pathname){
   r=next_remove(pathname);
   if(r)
     return -1;
-  INT_SEND_STAT(&st,unlink_func);
+  if((S_ISDIR(st.st_mode) && st.st_nlink==2) || st.st_nlink==1)
+    INT_SEND_GET_UNLINK(&st);
+  else
+    INT_SEND_STAT(&st,unlink_func);
 
   return r;
 }
@@ -1408,8 +1436,12 @@ int rename(const char *oldpath, const char *newpath){
   s=next_rename(oldpath, newpath);
   if(s)
     return -1;
-  if(!r)
-    INT_SEND_STAT(&st,unlink_func);
+  if(!r){
+    if((S_ISDIR(st.st_mode) && st.st_nlink==2) || st.st_nlink==1)
+      INT_SEND_GET_UNLINK(&st);
+    else
+      INT_SEND_STAT(&st,unlink_func);
+  }
 
   return 0;
 }
@@ -1432,8 +1464,12 @@ int renameat(int olddir_fd, const char *oldpath,
   s=next_renameat(olddir_fd, oldpath, newdir_fd, newpath);
   if(s)
     return -1;
-  if(!r)
-    INT_SEND_STAT(&st,unlink_func);
+  if(!r){
+    if((S_ISDIR(st.st_mode) && st.st_nlink==2) || st.st_nlink==1)
+      INT_SEND_GET_UNLINK(&st);
+    else
+      INT_SEND_STAT(&st,unlink_func);
+  }
 
   return 0;
 }
@@ -1455,8 +1491,12 @@ int renameat2(int olddir_fd, const char *oldpath,
   s=next_renameat2(olddir_fd, oldpath, newdir_fd, newpath, flags);
   if(s)
     return -1;
-  if(!r)
-    INT_SEND_STAT(&st,unlink_func);
+  if(!r){
+    if((S_ISDIR(st.st_mode) && st.st_nlink==2) || st.st_nlink==1)
+      INT_SEND_GET_UNLINK(&st);
+    else
+      INT_SEND_STAT(&st,unlink_func);
+  }
 
   return 0;
 }
