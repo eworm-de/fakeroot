@@ -652,11 +652,16 @@ libfakeroot_time64_dep = declare_dependency(link_with: libfakeroot_time64)
 # <fakeroot_transformed>-0.
 # =========================================================================
 _libfakeroot_link = [libfakeroot_time64, libcommunicate] + libmacosx_libs
+_libfakeroot_c_args = []
+
+if not time64_hack
+    _libfakeroot_c_args += ['-U_FILE_OFFSET_BITS', '-U_TIME_BITS']
+endif
 
 libfakeroot = shared_library(
   fakeroot_release_name,
   ['libfakeroot.c', 'libfakeroot_time64_entry.c', wrap_headers],
-  c_args: ['-U_FILE_OFFSET_BITS', '-U_TIME_BITS'],
+  c_args: _libfakeroot_c_args,
   include_directories: all_inc,
   implicit_include_directories: false,
   link_with: _libfakeroot_link,
