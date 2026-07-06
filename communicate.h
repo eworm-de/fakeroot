@@ -176,8 +176,10 @@ extern void send_stat(const struct stat *st, func_id_t f,int ver);
 extern void send_fakem(const struct fake_msg *buf);
 #ifndef STUPID_ALPHA_HACK
 extern void send_get_stat(struct stat *buf);
+extern void send_get_unlink(const struct stat *st);
 #else
 extern void send_get_stat(struct stat *buf,int ver);
+extern void send_get_unlink(const struct stat *st, int ver);
 #endif
 #ifndef STUPID_ALPHA_HACK
 extern void send_get_xattr(struct stat *st, xattr_args *xattr);
@@ -211,10 +213,12 @@ extern void unlock_comm_sd(void);
 #ifndef STUPID_ALPHA_HACK
 extern void send_stat64(const struct stat64 *st, func_id_t f);
 extern void send_get_stat64(struct stat64 *buf);
+extern void send_get_unlink64(const struct stat64 *st);
 extern void send_get_xattr64(struct stat64 *st, xattr_args *xattr);
 #else
 extern void send_stat64(const struct stat64 *st, func_id_t f, int ver);
 extern void send_get_stat64(struct stat64 *buf, int ver);
+extern void send_get_unlink64(const struct stat64 *st, int ver);
 extern void send_get_xattr64(struct stat64 *st, xattr_args *xattr, int ver);
 #endif
 extern void stat64from32(struct stat64 *s64, const struct stat *s32);
