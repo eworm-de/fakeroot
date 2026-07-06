@@ -1,3 +1,9 @@
+fakeroot (2.1.1-1) UNRELEASED; urgency=medium
+
+  * Update to new upstream version 2.1.1.
+
+ -- Clint Adams <clint@debian.org>  Mon, 06 Jul 2026 12:32:29 -0400
+
 fakeroot (2.1-2) unstable; urgency=medium
 
   * Patch t.xattr2 test to skip if setfattr doesn't work outside
