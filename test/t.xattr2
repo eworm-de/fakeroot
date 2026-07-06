@@ -10,6 +10,11 @@ getfattr --version 2>/dev/null
 res=$?
 test "$res" -le 1 || exit 77
 
+# Skip the test if we can't find setfattr
+setfattr --version 2>/dev/null
+res=$?
+test "$res" -le 1 || exit 77
+
 mkdir $tmp
 
 # Skip the test if we can't setfattr outside of fakeroot
@@ -33,5 +38,5 @@ run_fakeroot -- \
   ${posixshell} $tmp/sh >$tmp/get.out
 
 cat $tmp/get.out
-grep '^user.test="test"' $tmp/get.out
-grep '^gnu.translator="/hurd/pflocal"' $tmp/get.out
+grep '^user\.test="test"' $tmp/get.out
+grep '^gnu\.translator="/hurd/pflocal"' $tmp/get.out
