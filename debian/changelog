@@ -1,3 +1,17 @@
+fakeroot (2.1-1) unstable; urgency=medium
+
+  * New upstream version.
+    - Includes man page markup fixes from Bjarni Ingi
+      Gislason.  closes: #1099747.
+    - Patch from Yann Dirson to fix -s and -i handling
+      of spaces in filenames.  closes: #1101744.
+    - {f,l,}listxattr no longer short-circuit if real
+      xattrs are empty.  closes: #1138512.
+    - Might handle msgrcv errors better, possibly
+      closes: #855662.
+
+ -- Clint Adams <clint@debian.org>  Sun, 05 Jul 2026 20:29:07 -0400
+
 fakeroot (2.0-1) unstable; urgency=medium
 
   [ Clint Adams ]
