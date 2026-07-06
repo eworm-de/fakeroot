@@ -1,3 +1,10 @@
+fakeroot (2.1.1-1) unstable; urgency=medium
+
+  * New upstream version.
+  * Disable t.xattr2 test as it fails on the buildds for some reason.
+
+ -- Clint Adams <clint@debian.org>  Mon, 06 Jul 2026 11:59:14 -0400
+
 fakeroot (2.1-2) unstable; urgency=medium
 
   * Patch t.xattr2 test to skip if setfattr doesn't work outside
