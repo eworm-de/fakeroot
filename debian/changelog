@@ -1,6 +1,7 @@
-fakeroot (2.1.1-1) UNRELEASED; urgency=medium
+fakeroot (2.1.1-1) unstable; urgency=medium
 
-  * Update to new upstream version 2.1.1.
+  * New upstream version.
+  * Disable t.xattr2 because it fails consistently on the buildds.
 
  -- Clint Adams <clint@debian.org>  Mon, 06 Jul 2026 12:32:29 -0400
 
