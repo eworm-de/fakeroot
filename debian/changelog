@@ -1,3 +1,9 @@
+fakeroot (2.1.2-1) UNRELEASED; urgency=medium
+
+  * Update to new upstream version 2.1.2.
+
+ -- Clint Adams <clint@debian.org>  Mon, 06 Jul 2026 15:19:08 -0400
+
 fakeroot (2.1.1-1) unstable; urgency=medium
 
   * New upstream version.
