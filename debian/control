@@ -2,9 +2,11 @@ Source: fakeroot
 Section: utils
 Priority: optional
 Build-Depends: debhelper-compat (= 13),
+               meson,
                libacl1-dev,
                libcap-dev [linux-any],
                libcap2-bin [linux-any],
+               attr [linux-any],
                po4a <!nodoc>,
                sharutils <!nocheck>
 Maintainer: Clint Adams <clint@debian.org>
