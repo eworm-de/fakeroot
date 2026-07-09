@@ -1,6 +1,6 @@
 /*
   Copyright Ⓒ 1997, 1998, 1999, 2000, 2001  joost witteveen
-  Copyright Ⓒ 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009  Clint Adams
+  Copyright Ⓒ 2002-2026  Clint Adams
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -846,10 +846,33 @@ void process_stat(struct fake_msg *buf){
     }
   }
   else{
-    cpyfakefake(&buf->st, data_node_get(i));
-    if(debug){
-      fprintf(stderr,"FAKEROOT: (previously known): fake=");
-      debug_stat(&buf->st);
+    struct fakestat *cached = data_node_get(i);
+    const mode_t real_type = buf->st.mode & S_IFMT;
+    const mode_t cached_type = cached->mode & S_IFMT;
+
+    /* If a file or directory gets unlinked without
+     * fakeroot's knowledge and the inode gets recycled for
+     * an entity of the "opposite" type we invalidate it,
+     * assuming that there is no legitimate case for fakeroot
+     * to think that a non-directory is a directory, or
+     * vice-versa.
+     */
+    if ((real_type == S_IFDIR) != (cached_type == S_IFDIR)) {
+      if (debug) {
+        fprintf(stderr, "FAKEROOT: inode's file type is stale, dropping from cache ");
+        debug_stat(cached);
+      }
+      data_erase(i);
+      if (!unknown_is_real) {
+        buf->st.uid=0;
+        buf->st.gid=0;
+      }
+    } else {
+      cpyfakefake(&buf->st, cached);
+      if(debug){
+        fprintf(stderr,"FAKEROOT: (previously known): fake=");
+        debug_stat(&buf->st);
+      }
     }
 
   }
