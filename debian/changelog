@@ -1,6 +1,8 @@
-fakeroot (2.1.4-1) UNRELEASED; urgency=medium
+fakeroot (2.1.4-1) unstable; urgency=high
 
-  * Update to new upstream version 2.1.4.
+  * Update to new upstream version.
+    - Possibly fixes an intermittent problem with cp -Z.
+      closes: #1141707.
 
  -- Clint Adams <clint@debian.org>  Thu, 09 Jul 2026 18:53:04 -0400
 
